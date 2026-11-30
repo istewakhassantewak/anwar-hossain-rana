@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { EXECUTIVE_PROFILE } from '../data/portfolioData';
 
 const NAV_LINKS = [
   { id: 'overview', label: 'Overview', href: '#overview' },
@@ -9,6 +10,7 @@ const NAV_LINKS = [
 
 export default function Navbar({ onScheduleClick }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
   const [activeSection, setActiveSection] = useState('overview');
   const lockUntilRef = useRef(0);
 
@@ -74,13 +76,29 @@ export default function Navbar({ onScheduleClick }) {
   return (
     <header className="sticky top-0 z-40 bg-gradient-to-r from-[#04070F]/95 via-[#091329]/95 to-[#0D1B3B]/95 backdrop-blur-md border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.55)]">
       <div className="navbar max-w-7xl mx-auto px-5 sm:px-8 min-h-16 justify-between gap-8">
-        {/* Zone 1: Single-line brand wordmark */}
+        {/* Zone 1: Single-line brand wordmark with rounded executive portrait */}
         <a
           href="#overview"
           onClick={() => handleLinkClick('overview')}
-          className="font-display text-lg sm:text-xl font-semibold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
+          className="inline-flex items-center gap-3 group whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
         >
-          Anwar Hossain Rana
+          <span className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden shrink-0 bg-gradient-to-b from-[#1A397A] via-[#0E2048] to-[#050A17] ring-1 ring-sky-400/55 group-hover:ring-sky-300 shadow-[0_0_16px_rgba(56,189,248,0.28)] transition-all duration-200 flex items-center justify-center">
+            {!avatarError ? (
+              <img
+                src={EXECUTIVE_PROFILE.portraitPath}
+                alt={EXECUTIVE_PROFILE.name}
+                onError={() => setAvatarError(true)}
+                className="w-full h-full object-cover object-top scale-[1.8] origin-[34%_8%] select-none"
+              />
+            ) : (
+              <span className="font-display text-xs font-semibold text-sky-300">
+                AHR
+              </span>
+            )}
+          </span>
+          <span className="font-display text-base sm:text-xl font-semibold tracking-tight text-white group-hover:text-sky-100 transition-colors">
+            {EXECUTIVE_PROFILE.name}
+          </span>
         </a>
 
         {/* Zone 2: 4 concise single-line navigation links */}
