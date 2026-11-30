@@ -1,48 +1,22 @@
 import { useEffect, useState } from 'react';
 import { EXECUTIVE_PROFILE } from '../data/portfolioData';
 
-const SUBJECT_OPTIONS = [
-  'General Executive Office',
-  'Excellent Group — Business & Trade',
-  'Lake Valley Group — Real Estate & Resorts',
-  'Education & Services — Institutional Partnership',
-  'Chamber, Foundation & Public Speaking',
-];
-
 export default function ContactSection({ prefilledSubject }) {
-  const [copiedKey, setCopiedKey] = useState(null);
-
   const [fullName, setFullName] = useState('');
   const [organization, setOrganization] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [subject, setSubject] = useState(SUBJECT_OPTIONS[0]);
   const [message, setMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState(null);
   const [submittedData, setSubmittedData] = useState(null);
 
   useEffect(() => {
     if (prefilledSubject) {
-      setSubject(prefilledSubject);
+      setMessage(`Regarding ${prefilledSubject}: `);
       setSubmittedData(null);
       setErrorMessage(null);
     }
   }, [prefilledSubject]);
-
-  const handleCopy = async (key, value) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedKey(key);
-      window.setTimeout(() => {
-        setCopiedKey((current) => (current === key ? null : current));
-      }, 2000);
-    } catch {
-      setCopiedKey(key);
-      window.setTimeout(() => {
-        setCopiedKey((current) => (current === key ? null : current));
-      }, 2000);
-    }
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -74,7 +48,6 @@ export default function ContactSection({ prefilledSubject }) {
       organization: organization.trim(),
       email: email.trim(),
       phone: phone.trim(),
-      subject: subject.trim(),
       message: message.trim(),
     });
   };
@@ -82,14 +55,14 @@ export default function ContactSection({ prefilledSubject }) {
   const buildMailtoHref = () => {
     if (!submittedData) return `mailto:${EXECUTIVE_PROFILE.email}`;
     const mailSubject = encodeURIComponent(
-      `[Executive Inquiry] ${submittedData.subject} — ${submittedData.fullName}`
+      `[Executive Inquiry] ${submittedData.fullName}`
     );
     const mailBody = encodeURIComponent(
       `Name: ${submittedData.fullName}\nOrganization: ${
         submittedData.organization || 'N/A'
       }\nEmail: ${submittedData.email}\nPhone: ${
         submittedData.phone || 'N/A'
-      }\nSubject: ${submittedData.subject}\n\nMessage:\n${submittedData.message}`
+      }\n\nMessage:\n${submittedData.message}`
     );
     return `mailto:${EXECUTIVE_PROFILE.email}?subject=${mailSubject}&body=${mailBody}`;
   };
@@ -99,7 +72,6 @@ export default function ContactSection({ prefilledSubject }) {
     setOrganization('');
     setEmail('');
     setPhone('');
-    setSubject(SUBJECT_OPTIONS[0]);
     setMessage('');
     setErrorMessage(null);
     setSubmittedData(null);
@@ -137,48 +109,54 @@ export default function ContactSection({ prefilledSubject }) {
 
             {/* Contact Channels List */}
             <div className="mt-10 divide-y divide-white/10 border-t border-b border-white/10">
-              {EXECUTIVE_PROFILE.phones.map((phoneItem, idx) => {
-                const key = `phone-${idx}`;
-                const isCopied = copiedKey === key;
-                return (
-                  <div
-                    key={phoneItem.display}
-                    className="py-5 flex items-center justify-between gap-4"
-                  >
-                    <div className="flex items-start gap-3.5">
-                      <svg
-                        aria-hidden="true"
-                        className="w-4 h-4 text-sky-400 mt-1 shrink-0"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                      </svg>
-                      <div>
-                        <p className="text-xs font-medium text-slate-400">
-                          {phoneItem.label}
-                        </p>
-                        <a
-                          href={phoneItem.href}
-                          className="mt-1 block font-mono tabular-nums text-lg font-medium text-white hover:text-sky-300 transition-colors"
-                        >
-                          {phoneItem.display}
-                        </a>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(key, phoneItem.display)}
-                      className="btn btn-xs h-8 px-3 bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 hover:border-sky-400 text-slate-200 hover:text-white rounded-md whitespace-nowrap shrink-0"
+              {EXECUTIVE_PROFILE.phones.map((phoneItem) => (
+                <div
+                  key={phoneItem.display}
+                  className="py-5 flex items-center justify-between gap-4"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <svg
+                      aria-hidden="true"
+                      className="w-4 h-4 text-sky-400 mt-1 shrink-0"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={2}
                     >
-                      {isCopied ? 'Copied' : 'Copy'}
-                    </button>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    <div>
+                      <p className="text-xs font-medium text-slate-400">
+                        {phoneItem.label}
+                      </p>
+                      <a
+                        href={phoneItem.href}
+                        className="mt-1 block font-mono tabular-nums text-lg font-medium text-white hover:text-sky-300 transition-colors"
+                      >
+                        {phoneItem.display}
+                      </a>
+                    </div>
                   </div>
-                );
-              })}
+
+                  <a
+                    href={phoneItem.href}
+                    aria-label={`Call ${phoneItem.display}`}
+                    className="btn btn-xs h-8 px-3 bg-white/[0.04] hover:bg-sky-500/20 border border-white/15 hover:border-sky-400 text-slate-200 hover:text-white rounded-md whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      className="w-3.5 h-3.5 text-sky-400"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    <span>Call</span>
+                  </a>
+                </div>
+              ))}
 
               {/* Official Email */}
               <div className="py-5 flex items-center justify-between gap-4">
@@ -206,13 +184,23 @@ export default function ContactSection({ prefilledSubject }) {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleCopy('email', EXECUTIVE_PROFILE.email)}
-                  className="btn btn-xs h-8 px-3 bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 hover:border-sky-400 text-slate-200 hover:text-white rounded-md whitespace-nowrap shrink-0"
+                <a
+                  href={`mailto:${EXECUTIVE_PROFILE.email}`}
+                  aria-label={`Send direct email to ${EXECUTIVE_PROFILE.email}`}
+                  className="btn btn-xs h-8 px-3 bg-white/[0.04] hover:bg-sky-500/20 border border-white/15 hover:border-sky-400 text-slate-200 hover:text-white rounded-md whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
                 >
-                  {copiedKey === 'email' ? 'Copied' : 'Copy'}
-                </button>
+                  <svg
+                    aria-hidden="true"
+                    className="w-3.5 h-3.5 text-sky-400"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span>Direct Mail</span>
+                </a>
               </div>
 
               {/* Official Facebook Page */}
@@ -357,28 +345,6 @@ export default function ContactSection({ prefilledSubject }) {
 
                   <div>
                     <label
-                      htmlFor="inquiry-subject"
-                      className="block text-xs font-medium text-slate-300 mb-2"
-                    >
-                      Portfolio Division or Subject
-                    </label>
-                    <input
-                      id="inquiry-subject"
-                      list="subject-presets"
-                      type="text"
-                      value={subject}
-                      onChange={(e) => setSubject(e.target.value)}
-                      className="input input-bordered w-full text-sm bg-[#060911]/90 border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
-                    />
-                    <datalist id="subject-presets">
-                      {SUBJECT_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt} />
-                      ))}
-                    </datalist>
-                  </div>
-
-                  <div>
-                    <label
                       htmlFor="inquiry-message"
                       className="block text-xs font-medium text-slate-300 mb-2"
                     >
@@ -426,9 +392,9 @@ export default function ContactSection({ prefilledSubject }) {
 
                   <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm bg-[#060911]/90 border border-white/10 rounded-lg p-5">
                     <div>
-                      <dt className="text-xs text-slate-400">Subject</dt>
+                      <dt className="text-xs text-slate-400">Name</dt>
                       <dd className="mt-1 font-medium text-white">
-                        {submittedData.subject}
+                        {submittedData.fullName}
                       </dd>
                     </div>
                     <div>

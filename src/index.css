@@ -46,6 +46,10 @@
   h1, h2, .font-serif-display {
     font-family: var(--font-display);
   }
+
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
 }
 
 .perspective-stage {

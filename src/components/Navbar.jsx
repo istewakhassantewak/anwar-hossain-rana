@@ -1,20 +1,72 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const NAV_LINKS = [
-  { label: 'Overview', href: '#overview' },
-  { label: 'Companies', href: '#companies' },
-  { label: 'Leadership', href: '#leadership' },
-  { label: 'Contact', href: '#contact' },
+  { id: 'overview', label: 'Overview', href: '#overview' },
+  { id: 'companies', label: 'Companies', href: '#companies' },
+  { id: 'leadership', label: 'Leadership', href: '#leadership' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
 export default function Navbar({ onScheduleClick }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('overview');
+  const lockUntilRef = useRef(0);
 
-  const handleLinkClick = () => {
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateActiveSection = () => {
+      rafId = 0;
+      if (Date.now() < lockUntilRef.current) return;
+
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 36;
+
+      if (atBottom) {
+        setActiveSection('contact');
+        return;
+      }
+
+      const triggerLine = 150;
+      let currentId = NAV_LINKS[0].id;
+
+      for (const item of NAV_LINKS) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerLine) {
+          currentId = item.id;
+        }
+      }
+
+      setActiveSection(currentId);
+    };
+
+    const handleScrollOrResize = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', handleScrollOrResize, { passive: true });
+    window.addEventListener('resize', handleScrollOrResize, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScrollOrResize);
+      window.removeEventListener('resize', handleScrollOrResize);
+    };
+  }, []);
+
+  const handleLinkClick = (sectionId) => {
+    lockUntilRef.current = Date.now() + 700;
+    setActiveSection(sectionId);
     setMobileOpen(false);
   };
 
   const handlePrimaryAction = () => {
+    lockUntilRef.current = Date.now() + 700;
+    setActiveSection('contact');
     setMobileOpen(false);
     onScheduleClick();
   };
@@ -25,6 +77,7 @@ export default function Navbar({ onScheduleClick }) {
         {/* Zone 1: Single-line brand wordmark */}
         <a
           href="#overview"
+          onClick={() => handleLinkClick('overview')}
           className="font-display text-lg sm:text-xl font-semibold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
         >
           Anwar Hossain Rana
@@ -33,17 +86,26 @@ export default function Navbar({ onScheduleClick }) {
         {/* Zone 2: 4 concise single-line navigation links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+          className="hidden md:flex items-center gap-7 text-sm font-medium"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="relative py-1 hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 after:bg-gradient-to-r after:from-sky-400 after:to-blue-500 hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => handleLinkClick(link.id)}
+                aria-current={isActive ? 'location' : undefined}
+                className={`relative py-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:bg-gradient-to-r after:from-sky-400 after:to-blue-500 after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400 ${
+                  isActive
+                    ? 'text-sky-300 font-semibold after:w-full after:h-[2px] after:shadow-[0_0_10px_rgba(56,189,248,0.7)]'
+                    : 'text-slate-300 hover:text-white after:w-0 hover:after:w-full after:h-[1.5px]'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Zone 3: 1 primary action */}
@@ -79,16 +141,24 @@ export default function Navbar({ onScheduleClick }) {
       {/* Mobile Dropdown Navigation */}
       {mobileOpen && (
         <div className="md:hidden bg-gradient-to-b from-[#070B16] to-[#0B142B] border-t border-white/10 px-5 py-4 space-y-1">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={handleLinkClick}
-              className="block py-2.5 text-sm font-medium text-slate-200 hover:text-sky-300 border-b border-white/5 last:border-none"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => handleLinkClick(link.id)}
+                aria-current={isActive ? 'location' : undefined}
+                className={`block py-2.5 pl-3 rounded-r-md text-sm transition-colors border-l-2 ${
+                  isActive
+                    ? 'font-semibold text-sky-300 border-sky-400 bg-sky-500/10'
+                    : 'font-medium text-slate-200 hover:text-sky-300 border-transparent'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
           <div className="pt-3">
             <button
               type="button"
