@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { EXECUTIVE_PROFILE } from '../data/portfolioData';
+import LiquidButton from './LiquidButton';
 
 const KPI_METRICS = [
   {
@@ -24,64 +25,135 @@ const KPI_METRICS = [
   },
 ];
 
+const GRID_COLS = 4;
+const GRID_ROWS = 4;
+
 export default function HeroSection({ onExploreCompanies, onDirectContact }) {
+  const portraitRef = useRef(null);
+  const statPanelRef = useRef(null);
   const [imgError, setImgError] = useState(false);
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glowX: 50, glowY: 35 });
+  const [hoveredTile, setHoveredTile] = useState(null);
+  const [pointerTilt, setPointerTilt] = useState({ rotateX: 0, rotateY: 0 });
+  const [scrollBreak, setScrollBreak] = useState(0);
+
+  // Precompute deterministic 3D fracture vectors for all 16 portrait tiles
+  const portraitTiles = useMemo(() => {
+    const items = [];
+    for (let r = 0; r < GRID_ROWS; r++) {
+      for (let c = 0; c < GRID_COLS; c++) {
+        const index = r * GRID_COLS + c;
+        const cx = c - (GRID_COLS - 1) / 2;
+        const cy = r - (GRID_ROWS - 1) / 2;
+        const seed = Math.sin(index * 12.9898 + 78.233) * 43758.5453;
+        const rand = seed - Math.floor(seed);
+        items.push({
+          id: index,
+          row: r,
+          col: c,
+          dirX: cx * 78 + (rand - 0.5) * 42,
+          dirY: cy * 68 + (rand - 0.5) * 38,
+          dirZ: 90 + rand * 190,
+          spinX: cy * -18 + (rand - 0.5) * 28,
+          spinY: cx * 22 + (rand - 0.5) * 28,
+          spinZ: (cx * cy) * 10 + (rand - 0.5) * 24,
+        });
+      }
+    }
+    return items;
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let rafId = 0;
+    let current = 0;
+    let target = 0;
+
+    const readScroll = () => {
+      const portraitEl = portraitRef.current;
+      if (!portraitEl) return;
+      const rect = portraitEl.getBoundingClientRect();
+      // Keep the portrait completely whole while resting or entering viewport;
+      // only begin fracturing once its top edge scrolls past the sticky navbar.
+      const triggerTop = window.innerWidth >= 1024 ? -24 : 0;
+      const travel = Math.max(280, rect.height * 0.85);
+      const raw = (triggerTop - rect.top) / travel;
+      target = Math.max(0, Math.min(1, raw));
+    };
+
+    const tick = () => {
+      current += (target - current) * 0.14;
+      if (Math.abs(target - current) < 0.001) {
+        current = target;
+      }
+      setScrollBreak(current);
+      if (Math.abs(target - current) > 0.001) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const onScroll = () => {
+      readScroll();
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    readScroll();
+    setScrollBreak(target);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   const handlePortraitMove = (e) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
-    const rotateY = (x - 0.5) * 9;
-    const rotateX = (0.5 - y) * 9;
-    setTilt({
-      rotateX,
-      rotateY,
-      glowX: Math.round(x * 100),
-      glowY: Math.round(y * 100),
+    setPointerTilt({
+      rotateY: (x - 0.5) * 10,
+      rotateX: (0.5 - y) * 8,
     });
   };
 
   const handlePortraitLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0, glowX: 50, glowY: 35 });
+    setPointerTilt({ rotateX: 0, rotateY: 0 });
+    setHoveredTile(null);
   };
+
+  const handleStatMove = (e) => {
+    const el = statPanelRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+    const y = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+    el.style.setProperty('--mx', `${x}%`);
+    el.style.setProperty('--my', `${y}%`);
+  };
+
+  const copyOpacity = Math.max(0.22, 1 - scrollBreak * 0.8);
+  const showSeamless = scrollBreak <= 0.025;
 
   return (
     <section
       id="overview"
-      className="relative overflow-hidden bg-gradient-to-br from-[#04070E] via-[#09152E] to-[#0E2046] text-white border-b border-white/10"
+      className="relative overflow-hidden bg-transparent text-white border-b border-white/10"
     >
-      {/* Dimensional ambient studio lighting */}
+      {/* Dimensional ambient crimson studio lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-44 right-[-8%] w-[700px] h-[700px] rounded-full opacity-45 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(59,130,246,0.28) 0%, rgba(29,78,216,0.22) 45%, transparent 72%)',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-44 left-[-8%] w-[580px] h-[580px] rounded-full opacity-40 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(14,165,233,0.18) 0%, rgba(30,58,138,0.24) 48%, transparent 74%)',
-        }}
+        className="red-halo absolute -top-44 right-[-6%] w-[640px] h-[640px] opacity-65"
       />
 
-      {/* Subtle architectural grid backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.045]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-          backgroundSize: '72px 72px',
-        }}
-      />
-
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-14 lg:pt-12 lg:pb-20">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-16 lg:pt-10 lg:pb-24">
         {/* Executive Facebook Presence Strip */}
         <div className="mb-10 pb-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs font-medium tracking-wider text-slate-400 uppercase">
@@ -92,11 +164,11 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
             href={EXECUTIVE_PROFILE.facebookUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs font-medium text-slate-300 hover:text-sky-300 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-medium text-slate-300 hover:text-[#ff7887] transition-colors"
           >
             <span>Official Facebook Profile</span>
             <span aria-hidden="true" className="text-slate-600">·</span>
-            <span className="font-mono tabular-nums text-sky-300">
+            <span className="font-mono tabular-nums text-[#ff465a]">
               {EXECUTIVE_PROFILE.facebookFollowers} Followers
             </span>
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -107,28 +179,34 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
 
         {/* 2-Column Stretched Executive Hero Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Left Column */}
-          <div className="lg:col-span-7 flex flex-col justify-between py-2">
+          {/* Left Column with 3D Scroll Parallax Tilt */}
+          <div
+            className="lg:col-span-7 flex flex-col justify-between py-2 will-change-transform transition-opacity duration-150"
+            style={{
+              transform: `perspective(1400px) rotateX(${scrollBreak * 4}deg) rotateY(${scrollBreak * -6}deg) translate3d(${-scrollBreak * 28}px, ${-scrollBreak * 16}px, 0)`,
+              opacity: copyOpacity,
+            }}
+          >
             <div>
-              <p className="text-xs sm:text-sm font-semibold tracking-wider text-sky-400 uppercase">
-                Conglomerate Chairman <span aria-hidden="true" className="mx-1.5 text-slate-500">·</span> Managing Director &amp; CEO
+              <p className="text-xs sm:text-sm font-bold tracking-[0.2em] text-[#ff2a3b] uppercase">
+                Conglomerate Chairman <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span> Managing Director &amp; CEO
               </p>
 
               <h1
-                className="mt-5 font-display font-semibold tracking-tight leading-[1.08] bg-gradient-to-r from-white via-slate-100 to-sky-200 bg-clip-text text-transparent"
+                className="mt-4 font-display font-semibold tracking-tight leading-[1.04] bg-gradient-to-r from-white via-slate-100 to-rose-200 bg-clip-text text-transparent"
                 style={{
-                  fontSize: 'clamp(2.5rem, 4.4vw, 4rem)',
+                  fontSize: 'clamp(2.5rem, 4.5vw, 4.1rem)',
                   textWrap: 'balance',
                 }}
               >
                 {EXECUTIVE_PROFILE.name}
               </h1>
 
-              <p className="mt-4 font-display italic text-lg sm:text-xl text-sky-300">
+              <p className="mt-4 font-display italic text-lg sm:text-xl text-[#ff7887]">
                 &ldquo;{EXECUTIVE_PROFILE.motto}&rdquo;
               </p>
 
-              <div className="mt-5 h-[2px] w-24 bg-gradient-to-r from-[#3B82F6] via-[#93C5FD] to-transparent" />
+              <div className="mt-5 h-1 w-24 bg-[#d81e2f] rounded-full shadow-[0_0_16px_rgba(255,30,56,0.6)]" />
 
               <p className="mt-6 text-lg sm:text-xl font-medium text-slate-100 leading-relaxed max-w-2xl">
                 {EXECUTIVE_PROFILE.headline}
@@ -140,7 +218,7 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
 
               <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10">
                 <div>
-                  <p className="text-xs font-semibold text-sky-400">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#ff465a]">
                     Excellent Group
                   </p>
                   <p className="mt-1 text-sm font-semibold text-white">
@@ -148,7 +226,7 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-sky-400">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#ff465a]">
                     Lake Valley Group
                   </p>
                   <p className="mt-1 text-sm font-semibold text-white">
@@ -156,7 +234,7 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-sky-400">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#ff465a]">
                     Education &amp; Services
                   </p>
                   <p className="mt-1 text-sm font-semibold text-white">
@@ -167,122 +245,186 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
+              <LiquidButton
+                variant="primary"
                 onClick={onExploreCompanies}
-                className="btn border-none inline-flex items-center gap-2.5 px-6 h-12 text-sm font-semibold text-white btn-accent-3d rounded-md whitespace-nowrap shrink-0"
+                className="px-7 h-13 text-xs sm:text-sm"
               >
                 <span>Explore Companies</span>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-7-7l7 7-7 7" />
                 </svg>
-              </button>
+              </LiquidButton>
 
-              <button
-                type="button"
+              <LiquidButton
+                variant="secondary"
                 onClick={onDirectContact}
-                className="btn btn-outline inline-flex items-center gap-2 px-5 h-12 text-sm font-medium text-slate-200 hover:text-white bg-gradient-to-r from-white/[0.06] to-white/[0.02] hover:from-white/[0.12] hover:to-white/[0.05] border-white/20 hover:border-sky-400/70 rounded-md whitespace-nowrap shrink-0"
+                className="px-6 h-13 text-xs sm:text-sm"
               >
                 <span>Direct Contact</span>
-                <svg className="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                <svg className="w-4 h-4 text-[#ff465a]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M7 7l10 10m0-6v6h-6" />
                 </svg>
-              </button>
+              </LiquidButton>
             </div>
           </div>
 
-          {/* Right Column: Interactive 3D Architectural Portrait Stage */}
-          <div className="lg:col-span-5 flex perspective-stage">
+          {/* Right Column: 3D Fractured Portrait Tiles (Intact at rest, fractures in 3D when scrolled past) */}
+          <div className="lg:col-span-5 flex items-center justify-center relative perspective-stage">
             <div
+              aria-hidden="true"
+              className="red-halo absolute inset-2 opacity-75"
+            />
+
+            <div
+              ref={portraitRef}
               onMouseMove={handlePortraitMove}
               onMouseLeave={handlePortraitLeave}
-              className="card relative w-full min-h-[410px] sm:min-h-[470px] lg:min-h-full rounded-xl overflow-hidden bg-gradient-to-b from-[#173068] via-[#0C1836] to-[#04070E] border border-sky-400/35 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.85)] flex flex-col justify-end preserve-3d transition-transform duration-200 ease-out"
+              className="relative w-full max-w-[430px] aspect-[4/5] preserve-3d transition-transform duration-200 ease-out"
               style={{
-                transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
+                transform: `rotateX(${pointerTilt.rotateX}deg) rotateY(${pointerTilt.rotateY}deg)`,
               }}
             >
+              {/* Backing studio card frame that fades gently as tiles disperse */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+                className="absolute inset-0 rounded-[28px] glass-panel-static !border-[#ff465a]/35 transition-opacity duration-200"
+                style={{ opacity: Math.max(0.08, 1 - scrollBreak * 1.15) }}
+              />
+
+              {/* Radial crimson studio backlight */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-[28px]"
                 style={{
-                  background: `radial-gradient(circle at ${tilt.glowX}% ${tilt.glowY}%, rgba(96, 165, 250, 0.28) 0%, rgba(30, 64, 175, 0.24) 42%, rgba(4, 7, 14, 0.94) 100%)`,
+                  background:
+                    'radial-gradient(circle at 50% 34%, rgba(255,42,59,0.24) 0%, rgba(163,21,21,0.12) 45%, transparent 74%)',
+                  opacity: Math.max(0.15, 1 - scrollBreak),
                 }}
               />
 
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[56%] w-72 h-72 sm:w-80 sm:h-80 rounded-full border border-sky-400/30 bg-gradient-to-b from-sky-400/15 via-blue-700/10 to-transparent"
-                style={{ transform: 'translate3d(-50%, -56%, 10px)' }}
-              />
-
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-4 left-4 right-4 bottom-4 border border-white/15 rounded-lg"
-                style={{ transform: 'translateZ(14px)' }}
-              />
-
               {!imgError ? (
-                <div
-                  className="relative z-10 flex items-end justify-center pt-8 px-4 h-full"
-                  style={{ transform: 'translateZ(28px)' }}
-                >
-                  <img
-                    src={EXECUTIVE_PROFILE.portraitPath}
-                    alt="Portrait of Anwar Hossain Rana, Managing Director & CEO of Excellent Group and Chairman & CEO of Lake Valley Group"
-                    referrerPolicy="no-referrer"
-                    onError={() => setImgError(true)}
-                    className="w-full max-w-[400px] lg:max-w-full max-h-[500px] object-contain object-bottom select-none drop-shadow-[0_24px_35px_rgba(0,0,0,0.65)]"
-                  />
+                <div className="relative z-10 w-full h-full rounded-[28px] overflow-visible preserve-3d">
+                  {showSeamless ? (
+                    <div className="relative z-20 w-full h-full rounded-[28px] overflow-hidden pointer-events-none">
+                      <img
+                        src={EXECUTIVE_PROFILE.portraitPath}
+                        alt="Portrait of Anwar Hossain Rana, Managing Director & CEO of Excellent Group and Chairman & CEO of Lake Valley Group"
+                        referrerPolicy="no-referrer"
+                        draggable={false}
+                        onError={() => setImgError(true)}
+                        className="w-full h-full object-cover object-top scale-[1.08] origin-top select-none drop-shadow-[0_24px_35px_rgba(0,0,0,0.85)]"
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 grid grid-cols-4 grid-rows-4 preserve-3d scale-[1.08] origin-top"
+                    >
+                      {portraitTiles.map((tile) => {
+                        const isHovered = hoveredTile === tile.id;
+                        const liftZ = isHovered ? 24 : 0;
+                        const tx = tile.dirX * scrollBreak;
+                        const ty = tile.dirY * scrollBreak;
+                        const tz = tile.dirZ * scrollBreak + liftZ;
+                        const rx = tile.spinX * scrollBreak;
+                        const ry = tile.spinY * scrollBreak;
+                        const rz = tile.spinZ * scrollBreak;
+                        const tileOpacity = Math.max(
+                          0,
+                          1 - Math.max(0, scrollBreak - 0.35) * 1.45
+                        );
+
+                        return (
+                          <div
+                            key={tile.id}
+                            onMouseEnter={() => setHoveredTile(tile.id)}
+                            className="relative overflow-hidden preserve-3d will-change-transform ring-1 ring-[#ff465a]/45 shadow-[0_14px_30px_rgba(0,0,0,0.75)] rounded-xl"
+                            style={{
+                              transform: `translate3d(${tx}px, ${ty}px, ${tz}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`,
+                              opacity: tileOpacity,
+                            }}
+                          >
+                            <img
+                              src={EXECUTIVE_PROFILE.portraitPath}
+                              alt=""
+                              referrerPolicy="no-referrer"
+                              draggable={false}
+                              className="absolute max-w-none w-[400%] h-[400%] object-cover object-top select-none pointer-events-none"
+                              style={{
+                                left: `${-tile.col * 100}%`,
+                                top: `${-tile.row * 100}%`,
+                              }}
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               ) : (
-                <div className="relative z-10 flex-1 flex flex-col items-center justify-center p-8 text-center">
-                  <div className="w-24 h-24 rounded-full border border-sky-400/50 flex items-center justify-center font-display text-3xl font-semibold text-sky-300">
+                <div className="relative z-10 w-full h-full flex flex-col items-center justify-center p-8 text-center">
+                  <div className="w-24 h-24 rounded-full border border-[#ff465a]/50 flex items-center justify-center font-display text-3xl font-semibold text-[#ff7887]">
                     AHR
                   </div>
                   <p className="mt-4 font-display text-xl text-white">
                     {EXECUTIVE_PROFILE.name}
                   </p>
-                  <p className="mt-1 text-xs text-slate-300">
-                    {EXECUTIVE_PROFILE.shortTitle}
-                  </p>
                 </div>
               )}
 
+              {/* Bottom nameplate overlay synced with intact portrait */}
               <div
-                className="relative z-20 px-6 py-5 bg-gradient-to-t from-[#03050B] via-[#070D1C]/95 to-[#070D1C]/65 backdrop-blur-xs border-t border-sky-400/25"
-                style={{ transform: 'translateZ(36px)' }}
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 rounded-b-[28px] px-6 py-5 bg-gradient-to-t from-black/95 via-black/70 to-transparent transition-opacity duration-200"
+                style={{
+                  transform: 'translateZ(34px)',
+                  opacity: Math.max(0, 1 - scrollBreak * 2.2),
+                }}
               >
-                <p className="font-display text-lg font-semibold text-white tracking-tight">
+                <p className="font-display text-lg sm:text-xl font-semibold text-white tracking-tight">
                   {EXECUTIVE_PROFILE.name}
                 </p>
-                <p className="mt-0.5 text-xs text-slate-300">
-                  {EXECUTIVE_PROFILE.shortTitle} <span aria-hidden="true" className="mx-1 text-sky-400">·</span> Dhaka, Bangladesh
+                <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-[#ff7887]">
+                  {EXECUTIVE_PROFILE.shortTitle}
+                </p>
+                <p className="mt-0.5 text-[11px] text-slate-400">
+                  Dhaka, Bangladesh
                 </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Full-Width 4-Column DaisyUI Stats / KPI Strip */}
-        <div className="mt-12 lg:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {KPI_METRICS.map((metric) => (
-            <div
-              key={metric.label}
-              className="stat p-5 rounded-xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-[#172B59]/45 border border-white/10 border-t-white/20 card-3d-surface"
-            >
-              <div className="flex items-baseline gap-3">
-                <span className="stat-value font-mono tabular-nums text-3xl sm:text-4xl font-semibold bg-gradient-to-b from-white via-sky-200 to-blue-400 bg-clip-text text-transparent">
-                  {metric.value}
-                </span>
-                <span className="text-sm font-semibold text-white">
-                  {metric.label}
-                </span>
+        {/* Full-Width 4-Column Cursor-Spotlight Liquid Glass Stats Panel */}
+        <div
+          ref={statPanelRef}
+          onMouseMove={handleStatMove}
+          className="stat-panel glass-panel-static relative mt-14 lg:mt-20 rounded-3xl overflow-hidden"
+        >
+          <span aria-hidden="true" className="stat-light" />
+          <span aria-hidden="true" className="stat-rim" />
+
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+            {KPI_METRICS.map((metric) => (
+              <div
+                key={metric.label}
+                className="p-6 sm:p-8 flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <span className="font-mono tabular-nums text-4xl sm:text-5xl font-bold tracking-tight text-white">
+                    {metric.value}
+                  </span>
+                  <p className="mt-3 text-sm font-semibold uppercase tracking-wider text-slate-200">
+                    {metric.label}
+                  </p>
+                  <p className="mt-1.5 text-xs text-slate-400 leading-relaxed">
+                    {metric.detail}
+                  </p>
+                </div>
+                <div className="w-12 h-1 bg-[#d81e2f] rounded-full shadow-[0_0_12px_rgba(255,30,56,0.55)]" />
               </div>
-              <p className="stat-desc mt-1.5 text-xs text-slate-300 whitespace-normal">
-                {metric.detail}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
