@@ -1,0 +1,413 @@
+export interface CompanyItem {
+  id: string;
+  index: string;
+  name: string;
+  groupId: 'excellent' | 'lake-valley' | 'education-services';
+  groupName: string;
+  role: string;
+  sector: string;
+  location: string;
+  summary: string;
+}
+
+export interface CorporateGroup {
+  id: 'excellent' | 'lake-valley' | 'education-services';
+  title: string;
+  role: string;
+  code: string;
+  headquarters: string;
+  website?: string;
+  sectorFocus: string;
+  description: string;
+  companies: CompanyItem[];
+}
+
+export interface LeadershipTier {
+  id: string;
+  rank: string;
+  tierOrder: string;
+  organizations: {
+    name: string;
+    acronym?: string;
+    domain: string;
+    focus: string;
+  }[];
+}
+
+export const EXECUTIVE_PROFILE = {
+  name: 'Anwar Hossain Rana',
+  shortTitle: 'Group Chairman & Managing Director',
+  portraitPath: '/assets/aistudio/Sir-removebg-preview_90b112e8.png',
+  country: 'Bangladesh',
+  motto: 'Passionate about innovation and success.',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61589213753498',
+  facebookFollowers: '9,327+',
+  facebookEngagement: '10,667+',
+  phones: [
+    { label: 'Executive Line I', display: '01790002794', href: 'tel:+8801790002794' },
+    { label: 'Executive Line II', display: '01604522133', href: 'tel:+8801604522133' },
+  ],
+  email: 'royalranachairmanlvg@gmail.com',
+  headline: 'Passionate About Innovation, Enterprise Growth, and National Impact.',
+  bio: 'Anwar Hossain Rana is a leading Bangladeshi entrepreneur and corporate strategist serving as Managing Director & CEO of Excellent Group, Chairman & CEO of Lake Valley Group, and Chairman & Director across premier educational and service institutions—championing youth empowerment, modern commerce, and sustainable urban development.',
+};
+
+export const CORPORATE_GROUPS: CorporateGroup[] = [
+  {
+    id: 'excellent',
+    title: 'Excellent Group',
+    role: 'Managing Director & CEO',
+    code: '01',
+    headquarters: 'Mughda Bishwa Road, Dhaka',
+    website: 'https://excellentworldint.com',
+    sectorFocus: 'FMCG · Unani Healthcare · Cosmetics · E-Commerce & Hospitality',
+    description:
+      'A diversified consumer, wellness, and direct-commerce conglomerate uniting manufacturing, Unani pharmaceuticals, e-commerce entrepreneurship, research, logistics, and hospitality to foster self-employment and economic progress.',
+    companies: [
+      {
+        id: 'eg-1',
+        index: '01',
+        name: 'Excellent World Agro Food & Cosmetics Ltd.',
+        groupId: 'excellent',
+        groupName: 'Excellent Group',
+        role: 'Managing Director & CEO',
+        sector: 'Agro Food & Cosmetics',
+        location: 'Bangladesh',
+        summary:
+          'Flagship consumer manufacturing division producing natural agro-food essentials and personal care formulations engineered for domestic and regional markets.',
+      },
+      {
+        id: 'eg-2',
+        index: '02',
+        name: 'Unity Unani Laboratories Ltd.',
+        groupId: 'excellent',
+        groupName: 'Excellent Group',
+        role: 'Managing Director & CEO',
+        sector: 'Unani Pharmaceuticals',
+        location: 'Bangladesh',
+        summary:
+          'Modernized Unani herbal medicine laboratory combining traditional therapeutic heritage with standardized quality assurance and clinical formulation.',
+      },
+      {
+        id: 'eg-3',
+        index: '03',
+        name: 'Excellent Research and Training Centre',
+        groupId: 'excellent',
+        groupName: 'Excellent Group',
+        role: 'Managing Director & CEO',
+        sector: 'R&D and Executive Training',
+        location: 'Bangladesh',
+        summary:
+          'Dedicated product innovation, quality testing, and human capital development hub supporting continuous skill advancement across group operations.',
+      },
+      {
+        id: 'eg-4',
+        index: '04',
+        name: 'Mild Touch Consumer & Beverages Ltd.',
+        groupId: 'excellent',
+        groupName: 'Excellent Group',
+        role: 'Managing Director & CEO',
+        sector: 'Consumer Goods & Beverages',
+        location: 'Bangladesh',
+        summary:
+          'Fast-moving consumer goods and beverage enterprise delivering everyday household staples and refreshment lines nationwide.',
+      },
+      {
+        id: 'eg-5',
+        index: '05',
+        name: 'U-CARE Cosmetics & Consultancy Ltd.',
+        groupId: 'excellent',
+        groupName: 'Excellent Group',
+        role: 'Managing Director & CEO',
+        sector: 'Cosmetics & Brand Advisory',
+        location: 'Bangladesh',
+        summary:
+          'Specialized skincare, beauty formulation, and commercial brand consultancy serving emerging consumer wellness verticals.',
+      },
+      {
+        id: 'eg-6',
+        index: '06',
+        name: 'Unity Express & Unity Plaza',
+        groupId: 'excellent',
+        groupName: 'Excellent Group',
+        role: 'Managing Director & CEO',
+        sector: 'Logistics & Commercial Retail',
+        location: 'Bangladesh',
+        summary:
+          'Integrated distribution logistics paired with commercial plaza infrastructure connecting supply chains to urban retail.',
+      },
+      {
+        id: 'eg-7',
+        index: '07',
+        name: 'UFEEL Cosmetics & Nutrition Ltd.',
+        groupId: 'excellent',
+        groupName: 'Excellent Group',
+        role: 'Managing Director & CEO',
+        sector: 'Nutrition & Personal Care',
+        location: 'Bangladesh',
+        summary:
+          'Health-forward nutritional supplements and botanical personal care line designed around modern lifestyle wellness.',
+      },
+      {
+        id: 'eg-8',
+        index: '08',
+        name: 'Mr. Royal Kitchen & Convention Hall',
+        groupId: 'excellent',
+        groupName: 'Excellent Group',
+        role: 'Managing Director & CEO',
+        sector: 'Hospitality & Events',
+        location: 'Bangladesh',
+        summary:
+          'Full-service culinary destination and executive convention venue hosting corporate summits, banquets, and civic gatherings.',
+      },
+    ],
+  },
+  {
+    id: 'lake-valley',
+    title: 'Lake Valley Group',
+    role: 'Chairman & CEO',
+    code: '02',
+    headquarters: 'Bashundhara R/A & Malibagh, Dhaka',
+    website: 'https://lakevalleyflowercity.com',
+    sectorFocus: 'Real Estate · Urban Townships · Eco-Resorts · Construction',
+    description:
+      'A premier land development, residential architecture, and resort hospitality conglomerate shaping planned townships, duplex communities, and commercial towers.',
+    companies: [
+      {
+        id: 'lv-1',
+        index: '01',
+        name: 'Lake Valley Flower City',
+        groupId: 'lake-valley',
+        groupName: 'Lake Valley Group',
+        role: 'Chairman & CEO',
+        sector: 'Planned Urban Township',
+        location: 'Bangladesh',
+        summary:
+          'Master-planned residential township integrating green landscapes, modern civic utilities, and long-term land value appreciation.',
+      },
+      {
+        id: 'lv-2',
+        index: '02',
+        name: 'Lake Valley Duplex & Resort Ltd.',
+        groupId: 'lake-valley',
+        groupName: 'Lake Valley Group',
+        role: 'Chairman & CEO',
+        sector: 'Luxury Residences & Hospitality',
+        location: 'Bangladesh',
+        summary:
+          'Architectural duplex living environments paired with private leisure and resort-grade residential amenities.',
+      },
+      {
+        id: 'lv-3',
+        index: '03',
+        name: 'Lake Valley Bangla Tower',
+        groupId: 'lake-valley',
+        groupName: 'Lake Valley Group',
+        role: 'Chairman & CEO',
+        sector: 'Commercial & Mixed-Use High-Rise',
+        location: 'Bangladesh',
+        summary:
+          'Signature urban tower development delivering modern commercial office floors and high-visibility corporate suites.',
+      },
+      {
+        id: 'lv-4',
+        index: '04',
+        name: 'Lake Valley Agro Resorts',
+        groupId: 'lake-valley',
+        groupName: 'Lake Valley Group',
+        role: 'Chairman & CEO',
+        sector: 'Agro-Tourism & Eco Hospitality',
+        location: 'Bangladesh',
+        summary:
+          'Sustainable eco-resort retreats blending agricultural heritage with serene executive and family hospitality.',
+      },
+      {
+        id: 'lv-5',
+        index: '05',
+        name: 'UBL Builders Ltd.',
+        groupId: 'lake-valley',
+        groupName: 'Lake Valley Group',
+        role: 'Chairman & CEO',
+        sector: 'Civil Engineering & Construction',
+        location: 'Bangladesh',
+        summary:
+          'Structural engineering and construction arm executing residential, commercial, and infrastructure developments.',
+      },
+      {
+        id: 'lv-6',
+        index: '06',
+        name: 'Swapneshiri Home & Developer Ltd.',
+        groupId: 'lake-valley',
+        groupName: 'Lake Valley Group',
+        role: 'Chairman & CEO',
+        sector: 'Residential Property Development',
+        location: 'Bangladesh',
+        summary:
+          'Contemporary urban housing developer committed to structural integrity, timely handover, and enduring design.',
+      },
+    ],
+  },
+  {
+    id: 'education-services',
+    title: 'Education & Services',
+    role: 'Chairman & Director',
+    code: '03',
+    headquarters: 'Dhaka, Bangladesh',
+    sectorFocus: 'Academic Institutions · International Curricula · Corporate Services',
+    description:
+      'Investing in future-ready academic leadership and dependable enterprise service delivery across multiple schools, colleges, and service providers.',
+    companies: [
+      {
+        id: 'es-1',
+        index: '01',
+        name: 'Royal School & Colleges',
+        groupId: 'education-services',
+        groupName: 'Education & Services',
+        role: 'Chairman & Director',
+        sector: 'Primary to Higher Secondary Education',
+        location: 'Bangladesh',
+        summary:
+          'Comprehensive academic institution fostering disciplined scholarship, leadership values, and collegiate readiness.',
+      },
+      {
+        id: 'es-2',
+        index: '02',
+        name: "Al'Ilmun Nafi Ideal School",
+        groupId: 'education-services',
+        groupName: 'Education & Services',
+        role: 'Chairman & Director',
+        sector: 'Values-Driven General Education',
+        location: 'Bangladesh',
+        summary:
+          'Educational campus uniting foundational academic excellence with ethical character formation.',
+      },
+      {
+        id: 'es-3',
+        index: '03',
+        name: 'Wheaton International School Ltd.',
+        groupId: 'education-services',
+        groupName: 'Education & Services',
+        role: 'Chairman & Director',
+        sector: 'International Curriculum Academy',
+        location: 'Bangladesh',
+        summary:
+          'English-medium international schooling institution preparing students for global academic pathways.',
+      },
+      {
+        id: 'es-4',
+        index: '04',
+        name: 'Guidance International School Ltd.',
+        groupId: 'education-services',
+        groupName: 'Education & Services',
+        role: 'Chairman & Director',
+        sector: 'Global K-12 Schooling',
+        location: 'Bangladesh',
+        summary:
+          'Structured modern learning institution focused on analytical inquiry, multilingual fluency, and student mentorship.',
+      },
+      {
+        id: 'es-5',
+        index: '05',
+        name: 'Win-Win Service Provider Ltd.',
+        groupId: 'education-services',
+        groupName: 'Education & Services',
+        role: 'Chairman & Director',
+        sector: 'Enterprise & Operational Services',
+        location: 'Bangladesh',
+        summary:
+          'B2B service solutions firm providing reliable staffing, operational support, and client-first commercial services.',
+      },
+    ],
+  },
+];
+
+export const LEADERSHIP_TIERS: LeadershipTier[] = [
+  {
+    id: 'founder-chairman',
+    rank: 'Founder & Chairman',
+    tierOrder: '01',
+    organizations: [
+      {
+        name: 'Man for Man Foundation',
+        domain: 'Humanitarian & Social Welfare',
+        focus: 'Community upliftment, educational scholarships, and grassroots humanitarian relief initiatives across Bangladesh.',
+      },
+      {
+        name: 'Dhaka Royal Club',
+        domain: 'Executive & Civic Fellowship',
+        focus: 'Premier networking and civic leadership forum connecting entrepreneurs, professionals, and community patrons.',
+      },
+    ],
+  },
+  {
+    id: 'chairman',
+    rank: 'Chairman',
+    tierOrder: '02',
+    organizations: [
+      {
+        name: 'Sreemangal Hill Station',
+        domain: 'Regional Tourism & Hospitality',
+        focus: 'Strategic stewardship of hill-station hospitality and nature tourism in Bangladesh’s tea capital.',
+      },
+    ],
+  },
+  {
+    id: 'vice-president',
+    rank: 'Vice President',
+    tierOrder: '03',
+    organizations: [
+      {
+        name: 'Bangladesh Organic Products Manufacturers Association (BOPMA)',
+        acronym: 'BOPMA',
+        domain: 'National Industry Association',
+        focus: 'Advancing organic manufacturing standards, regulatory advocacy, and export competitiveness for Bangladeshi producers.',
+      },
+      {
+        name: 'World Human Rights Organization (WHRO)',
+        acronym: 'WHRO',
+        domain: 'Human Rights & Civic Advocacy',
+        focus: 'Championing human dignity, social equity, and civic protection through institutional outreach.',
+      },
+    ],
+  },
+  {
+    id: 'founder-member',
+    rank: 'Founder Member',
+    tierOrder: '04',
+    organizations: [
+      {
+        name: 'CXO Global Alliance',
+        domain: 'C-Suite Executive Network',
+        focus: 'Cross-border boardroom exchange and strategic leadership collaboration among chief executives.',
+      },
+    ],
+  },
+  {
+    id: 'member',
+    rank: 'Member',
+    tierOrder: '05',
+    organizations: [
+      {
+        name: 'World Travelers Club',
+        domain: 'Global Mobility & Cultural Exchange',
+        focus: 'International fellowship fostering cross-cultural trade and global business perspective.',
+      },
+      {
+        name: 'JCI Bangladesh',
+        domain: 'Young Active Citizens & Leadership',
+        focus: 'Empowering entrepreneurial civic impact and next-generation business leadership.',
+      },
+      {
+        name: 'Dhaka Chamber of Commerce & Industry',
+        acronym: 'DCCI',
+        domain: 'Apex Trade & Commerce Chamber',
+        focus: 'Participating in national commercial policy, trade facilitation, and private-sector growth.',
+      },
+      {
+        name: 'Bangladesh Unani Medicine Owner Association',
+        domain: 'Traditional Medicine Industry Body',
+        focus: 'Supporting quality standards, industry solidarity, and institutional growth for Unani medicine manufacturers.',
+      },
+    ],
+  },
+];

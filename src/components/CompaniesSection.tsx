@@ -1,0 +1,372 @@
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, ExternalLink, Search, X } from 'lucide-react';
+import { CORPORATE_GROUPS, type CompanyItem } from '../data/portfolioData';
+
+interface CompaniesSectionProps {
+  onSelectCompanyForInquiry: (company: CompanyItem) => void;
+}
+
+type GroupFilter = 'all' | 'excellent' | 'lake-valley' | 'education-services';
+
+const FILTER_OPTIONS: { id: GroupFilter; label: string; count: number }[] = [
+  { id: 'all', label: 'All Holdings', count: 19 },
+  { id: 'excellent', label: 'Excellent Group', count: 8 },
+  { id: 'lake-valley', label: 'Lake Valley Group', count: 6 },
+  { id: 'education-services', label: 'Education & Services', count: 5 },
+];
+
+export default function CompaniesSection({
+  onSelectCompanyForInquiry,
+}: CompaniesSectionProps) {
+  const [activeFilter, setActiveFilter] = useState<GroupFilter>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCompany, setSelectedCompany] = useState<CompanyItem | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedCompany(null);
+      }
+    };
+    if (selectedCompany) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedCompany]);
+
+  const filteredGroups = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return CORPORATE_GROUPS.filter(
+      (group) => activeFilter === 'all' || group.id === activeFilter
+    )
+      .map((group) => ({
+        ...group,
+        companies: group.companies.filter(
+          (company) =>
+            !query ||
+            company.name.toLowerCase().includes(query) ||
+            company.sector.toLowerCase().includes(query) ||
+            company.groupName.toLowerCase().includes(query)
+        ),
+      }))
+      .filter((group) => group.companies.length > 0);
+  }, [activeFilter, searchQuery]);
+
+  const totalVisible = useMemo(
+    () => filteredGroups.reduce((acc, g) => acc + g.companies.length, 0),
+    [filteredGroups]
+  );
+
+  return (
+    <section
+      id="companies"
+      className="relative overflow-hidden py-20 lg:py-28 bg-gradient-to-b from-[#070B16] via-[#0B152B] to-[#081020] text-slate-100 border-b border-white/10"
+    >
+      {/* Subtle atmospheric gradient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-24 right-[-12%] w-[600px] h-[600px] rounded-full opacity-25 blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(59,130,246,0.22) 0%, rgba(29,78,216,0.18) 50%, transparent 75%)',
+        }}
+      />
+
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8">
+        {/* Section Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/10">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-wider uppercase text-sky-400">
+              01. Corporate Portfolio &amp; Holdings
+            </p>
+            <h2
+              className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-white via-slate-100 to-sky-200 bg-clip-text text-transparent"
+              style={{ textWrap: 'balance' }}
+            >
+              Nineteen Enterprises Across Three Flagship Groups
+            </h2>
+            <p className="mt-4 text-base text-slate-300 leading-relaxed">
+              From consumer goods, Unani pharmaceuticals, and e-commerce distribution to planned urban townships, eco-resorts, and international academies.
+            </p>
+          </div>
+
+          {/* Search Box */}
+          <div className="w-full lg:w-80 shrink-0">
+            <label htmlFor="company-search" className="sr-only">
+              Search companies or sectors
+            </label>
+            <div className="relative">
+              <Search
+                aria-hidden="true"
+                className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              />
+              <input
+                id="company-search"
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Filter by company or sector..."
+                className="w-full pl-10 pr-9 py-2.5 text-sm bg-gradient-to-b from-[#0E1830] to-[#080E1E] border border-white/15 rounded-md text-white placeholder:text-slate-500 shadow-xs focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Interactive Segmented Filter Bar */}
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div
+            role="tablist"
+            aria-label="Filter holdings by corporate group"
+            className="flex flex-wrap items-center gap-1.5 p-1.5 bg-gradient-to-b from-[#111C38] to-[#0A1123] border border-white/10 rounded-lg w-fit shadow-inner"
+          >
+            {FILTER_OPTIONS.map((option) => {
+              const isActive = activeFilter === option.id;
+              return (
+                <button
+                  key={option.id}
+                  role="tab"
+                  aria-selected={isActive}
+                  type="button"
+                  onClick={() => setActiveFilter(option.id)}
+                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 ${
+                    isActive
+                      ? 'bg-gradient-to-r from-[#3B82F6] via-[#2563EB] to-[#1D4ED8] text-white font-semibold shadow-md'
+                      : 'text-slate-300 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  {option.label}{' '}
+                  <span
+                    className={`font-mono tabular-nums ml-1 ${
+                      isActive ? 'text-sky-100' : 'text-slate-400'
+                    }`}
+                  >
+                    ({option.count})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="text-xs font-medium text-slate-400 font-mono tabular-nums">
+            Showing {String(totalVisible).padStart(2, '0')} of 19 entities
+          </p>
+        </div>
+
+        {/* Corporate Groups List */}
+        {filteredGroups.length > 0 ? (
+          <div className="mt-12 space-y-16">
+            {filteredGroups.map((group) => (
+              <div key={group.id}>
+                {/* Group Header with Headquarters & Website Metadata */}
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-white/15">
+                  <div>
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono tabular-nums text-sm font-semibold text-sky-400">
+                        {group.code}.
+                      </span>
+                      <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+                        {group.title}
+                      </h3>
+                    </div>
+                    <p className="mt-1.5 text-sm font-medium text-slate-200">
+                      {group.role}{' '}
+                      <span aria-hidden="true" className="mx-1.5 text-slate-600">
+                        ·
+                      </span>{' '}
+                      <span className="text-slate-400 font-normal">
+                        {group.sectorFocus}
+                      </span>
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+                      <span>Head Office: {group.headquarters}</span>
+                      {group.website && (
+                        <>
+                          <span aria-hidden="true" className="text-slate-600">·</span>
+                          <a
+                            href={group.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-medium text-sky-300 hover:underline"
+                          >
+                            <span>{group.website.replace('https://', '')}</span>
+                            <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                          </a>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                  <p className="text-sm text-slate-300 max-w-md leading-relaxed">
+                    {group.description}
+                  </p>
+                </div>
+
+                {/* Company Grid — 3D Elevated Sapphire-Slate Gradient Cards */}
+                <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {group.companies.map((company) => (
+                    <button
+                      key={company.id}
+                      type="button"
+                      onClick={() => setSelectedCompany(company)}
+                      className="group relative overflow-hidden text-left p-6 bg-gradient-to-br from-[#121F3E] via-[#0D162C] to-[#080E1D] border border-white/10 hover:border-sky-400/70 rounded-xl card-3d-surface flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+                    >
+                      {/* Top cool sapphire sheen on hover */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-sky-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                      />
+
+                      <div>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="font-mono tabular-nums text-xs font-semibold text-slate-400 group-hover:text-sky-300 transition-colors">
+                            {group.code}.{company.index}
+                          </span>
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            className="w-4 h-4 text-slate-500 group-hover:text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150"
+                          />
+                        </div>
+
+                        <h4 className="mt-3 text-base font-semibold text-white leading-snug">
+                          {company.name}
+                        </h4>
+
+                        <p className="mt-2 text-xs text-slate-400">
+                          {company.sector}
+                        </p>
+                      </div>
+
+                      <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                        <span>{company.role}</span>
+                        <span className="font-semibold text-sky-300 group-hover:text-white transition-colors">
+                          View brief
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-12 p-12 bg-gradient-to-b from-[#111C38] to-[#0A1020] border border-white/10 rounded-xl card-3d-surface text-center">
+            <p className="font-display text-xl font-medium text-white">
+              No matching enterprises found
+            </p>
+            <p className="mt-2 text-sm text-slate-300">
+              Try clearing your filter or searching with a different keyword.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveFilter('all');
+                setSearchQuery('');
+              }}
+              className="mt-5 inline-flex items-center px-4 py-2 text-sm font-semibold text-white btn-accent-3d rounded-md cursor-pointer"
+            >
+              Reset Filters
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Enterprise Brief Modal */}
+      {selectedCompany && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="company-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04060D]/85 backdrop-blur-sm"
+          onClick={() => setSelectedCompany(null)}
+        >
+          <div
+            className="w-full max-w-lg bg-gradient-to-b from-[#111C38] to-[#080E1E] border border-white/15 rounded-xl shadow-[0_32px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-gradient-to-r from-[#050811] via-[#0F1F44] to-[#1D3B7A] px-6 py-5 flex items-start justify-between gap-4 border-b border-sky-400/30">
+              <div>
+                <p className="text-xs font-medium text-sky-300">
+                  {selectedCompany.groupName}{' '}
+                  <span aria-hidden="true" className="mx-1 text-slate-400">
+                    ·
+                  </span>{' '}
+                  {selectedCompany.sector}
+                </p>
+                <h3
+                  id="company-modal-title"
+                  className="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-white leading-snug"
+                >
+                  {selectedCompany.name}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedCompany(null)}
+                aria-label="Close enterprise brief"
+                className="p-2 -mr-1 text-slate-300 hover:text-white hover:bg-white/10 rounded-md transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <dl className="grid grid-cols-2 gap-4 pb-5 border-b border-white/10 text-sm">
+                <div>
+                  <dt className="text-xs text-slate-400">Executive Office</dt>
+                  <dd className="mt-1 font-semibold text-white">
+                    {selectedCompany.role}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-slate-400">Jurisdiction</dt>
+                  <dd className="mt-1 font-semibold text-white">
+                    {selectedCompany.location}
+                  </dd>
+                </div>
+              </dl>
+
+              <div>
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Enterprise Mandate
+                </h4>
+                <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+                  {selectedCompany.summary}
+                </p>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCompany(null)}
+                  className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white border border-white/20 rounded-md transition-colors cursor-pointer"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const company = selectedCompany;
+                    setSelectedCompany(null);
+                    onSelectCompanyForInquiry(company);
+                  }}
+                  className="px-5 py-2 text-sm font-semibold text-white btn-accent-3d rounded-md cursor-pointer"
+                >
+                  Inquire About Partnership
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
