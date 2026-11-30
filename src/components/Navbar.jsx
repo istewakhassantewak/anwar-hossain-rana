@@ -132,7 +132,6 @@ export default function Navbar({ onScheduleClick }) {
         <div className="flex items-center gap-3 shrink-0">
           <LiquidButton
             variant="primary"
-            liquidGL={false}
             onClick={handlePrimaryAction}
             className="hidden sm:inline-flex px-5 h-9.5 text-[11px]"
           >
@@ -183,7 +182,6 @@ export default function Navbar({ onScheduleClick }) {
           <div className="pt-3">
             <LiquidButton
               variant="primary"
-              liquidGL={false}
               onClick={handlePrimaryAction}
               className="w-full h-11 px-4 text-xs"
             >

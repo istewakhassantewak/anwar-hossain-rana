@@ -328,10 +328,10 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                         scrollToOrbitCard(idx);
                       }
                     }}
-                    className={`absolute w-[min(295px,82vw)] sm:w-[340px] lg:w-[370px] h-[275px] sm:h-[300px] text-left p-5 sm:p-7 rounded-3xl flex flex-col justify-between cursor-pointer will-change-transform !transition-[border-color,box-shadow,background] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff465a] ${
+                    className={`absolute w-[min(295px,82vw)] sm:w-[340px] lg:w-[370px] h-[275px] sm:h-[300px] text-left p-5 sm:p-7 rounded-3xl flex flex-col justify-between cursor-pointer will-change-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff465a] glass-panel-card ${
                       isCenter
-                        ? 'glass-panel-static border border-[#ff465a]/65 shadow-[0_26px_70px_-14px_rgba(255,30,56,0.52)]'
-                        : 'glass-panel-card'
+                        ? '!border-[#ff465a]/65 !shadow-[0_26px_70px_-14px_rgba(255,30,56,0.52)]'
+                        : ''
                     }`}
                     style={{
                       transform: `translate3d(${translateX}px, ${translateY}px, ${translateZ}px) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`,
