@@ -1,4 +1,34 @@
 @import "tailwindcss";
+@plugin "daisyui" {
+  themes: executive --default --prefersdark;
+}
+
+@plugin "daisyui/theme" {
+  name: "executive";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #080f20;
+  --color-base-200: #060b17;
+  --color-base-300: #04070e;
+  --color-base-content: #f1f5f9;
+  --color-primary: #2563eb;
+  --color-primary-content: #ffffff;
+  --color-secondary: #38bdf8;
+  --color-secondary-content: #04070e;
+  --color-accent: #60a5fa;
+  --color-accent-content: #04070e;
+  --color-neutral: #121f3e;
+  --color-neutral-content: #e2e8f0;
+  --color-info: #38bdf8;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #f43f5e;
+  --radius-box: 0.75rem;
+  --radius-field: 0.5rem;
+  --radius-selector: 0.5rem;
+  --border: 1px;
+}
 
 @theme {
   --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;

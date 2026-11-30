@@ -1,9 +1,4 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-
-interface NavbarProps {
-  onScheduleClick: () => void;
-}
 
 const NAV_LINKS = [
   { label: 'Overview', href: '#overview' },
@@ -12,7 +7,7 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar({ onScheduleClick }: NavbarProps) {
+export default function Navbar({ onScheduleClick }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLinkClick = () => {
@@ -26,7 +21,7 @@ export default function Navbar({ onScheduleClick }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-gradient-to-r from-[#04070F]/95 via-[#091329]/95 to-[#0D1B3B]/95 backdrop-blur-md border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.55)]">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="navbar max-w-7xl mx-auto px-5 sm:px-8 min-h-16 justify-between gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <a
           href="#overview"
@@ -56,7 +51,7 @@ export default function Navbar({ onScheduleClick }: NavbarProps) {
           <button
             type="button"
             onClick={handlePrimaryAction}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold tracking-wide text-white btn-accent-3d rounded-md whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+            className="btn btn-sm border-none hidden sm:inline-flex items-center justify-center px-4 h-9 text-xs font-semibold tracking-wide text-white btn-accent-3d rounded-md whitespace-nowrap shrink-0"
           >
             Schedule Meeting
           </button>
@@ -66,9 +61,17 @@ export default function Navbar({ onScheduleClick }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-slate-200 hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-sky-400"
+            className="btn btn-ghost btn-square btn-sm md:hidden text-slate-200 hover:bg-white/10"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
           </button>
         </div>
       </div>
@@ -90,7 +93,7 @@ export default function Navbar({ onScheduleClick }: NavbarProps) {
             <button
               type="button"
               onClick={handlePrimaryAction}
-              className="w-full py-2.5 px-4 text-sm font-semibold text-white btn-accent-3d rounded-md cursor-pointer"
+              className="btn border-none w-full py-2.5 px-4 text-sm font-semibold text-white btn-accent-3d rounded-md"
             >
               Schedule Meeting
             </button>

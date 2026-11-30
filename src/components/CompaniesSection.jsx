@@ -1,29 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, ExternalLink, Search, X } from 'lucide-react';
-import { CORPORATE_GROUPS, type CompanyItem } from '../data/portfolioData';
+import { CORPORATE_GROUPS } from '../data/portfolioData';
 
-interface CompaniesSectionProps {
-  onSelectCompanyForInquiry: (company: CompanyItem) => void;
-}
-
-type GroupFilter = 'all' | 'excellent' | 'lake-valley' | 'education-services';
-
-const FILTER_OPTIONS: { id: GroupFilter; label: string; count: number }[] = [
+const FILTER_OPTIONS = [
   { id: 'all', label: 'All Holdings', count: 19 },
   { id: 'excellent', label: 'Excellent Group', count: 8 },
   { id: 'lake-valley', label: 'Lake Valley Group', count: 6 },
   { id: 'education-services', label: 'Education & Services', count: 5 },
 ];
 
-export default function CompaniesSection({
-  onSelectCompanyForInquiry,
-}: CompaniesSectionProps) {
-  const [activeFilter, setActiveFilter] = useState<GroupFilter>('all');
+export default function CompaniesSection({ onSelectCompanyForInquiry }) {
+  const [activeFilter, setActiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCompany, setSelectedCompany] = useState<CompanyItem | null>(null);
+  const [selectedCompany, setSelectedCompany] = useState(null);
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setSelectedCompany(null);
       }
@@ -62,7 +53,6 @@ export default function CompaniesSection({
       id="companies"
       className="relative overflow-hidden py-20 lg:py-28 bg-gradient-to-b from-[#070B16] via-[#0B152B] to-[#081020] text-slate-100 border-b border-white/10"
     >
-      {/* Subtle atmospheric gradient glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-24 right-[-12%] w-[600px] h-[600px] rounded-full opacity-25 blur-3xl"
@@ -90,44 +80,52 @@ export default function CompaniesSection({
             </p>
           </div>
 
-          {/* Search Box */}
+          {/* Search Box using DaisyUI input */}
           <div className="w-full lg:w-80 shrink-0">
             <label htmlFor="company-search" className="sr-only">
               Search companies or sectors
             </label>
             <div className="relative">
-              <Search
+              <svg
                 aria-hidden="true"
-                className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              />
+                className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
               <input
                 id="company-search"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter by company or sector..."
-                className="w-full pl-10 pr-9 py-2.5 text-sm bg-gradient-to-b from-[#0E1830] to-[#080E1E] border border-white/15 rounded-md text-white placeholder:text-slate-500 shadow-xs focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors"
+                className="input input-bordered w-full pl-10 pr-9 text-sm bg-gradient-to-b from-[#0E1830] to-[#080E1E] border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white cursor-pointer z-10"
                 >
-                  <X className="w-4 h-4" />
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
                 </button>
               )}
             </div>
           </div>
         </div>
 
-        {/* Interactive Segmented Filter Bar */}
+        {/* DaisyUI Segmented Tabs Filter Bar */}
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div
             role="tablist"
             aria-label="Filter holdings by corporate group"
-            className="flex flex-wrap items-center gap-1.5 p-1.5 bg-gradient-to-b from-[#111C38] to-[#0A1123] border border-white/10 rounded-lg w-fit shadow-inner"
+            className="tabs tabs-box flex flex-wrap items-center gap-1.5 p-1.5 bg-gradient-to-b from-[#111C38] to-[#0A1123] border border-white/10 rounded-lg w-fit shadow-inner"
           >
             {FILTER_OPTIONS.map((option) => {
               const isActive = activeFilter === option.id;
@@ -138,9 +136,9 @@ export default function CompaniesSection({
                   aria-selected={isActive}
                   type="button"
                   onClick={() => setActiveFilter(option.id)}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 ${
+                  className={`tab h-9 px-3.5 text-xs sm:text-sm font-medium rounded-md transition-all duration-150 whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#3B82F6] via-[#2563EB] to-[#1D4ED8] text-white font-semibold shadow-md'
+                      ? 'tab-active bg-gradient-to-r from-[#3B82F6] via-[#2563EB] to-[#1D4ED8] text-white font-semibold shadow-md'
                       : 'text-slate-300 hover:text-white hover:bg-white/10'
                   }`}
                 >
@@ -167,7 +165,6 @@ export default function CompaniesSection({
           <div className="mt-12 space-y-16">
             {filteredGroups.map((group) => (
               <div key={group.id}>
-                {/* Group Header with Headquarters & Website Metadata */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-white/15">
                   <div>
                     <div className="flex items-baseline gap-3">
@@ -199,7 +196,9 @@ export default function CompaniesSection({
                             className="inline-flex items-center gap-1 font-medium text-sky-300 hover:underline"
                           >
                             <span>{group.website.replace('https://', '')}</span>
-                            <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                            </svg>
                           </a>
                         </>
                       )}
@@ -210,30 +209,35 @@ export default function CompaniesSection({
                   </p>
                 </div>
 
-                {/* Company Grid — 3D Elevated Sapphire-Slate Gradient Cards */}
+                {/* DaisyUI Cards Grid */}
                 <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   {group.companies.map((company) => (
                     <button
                       key={company.id}
                       type="button"
                       onClick={() => setSelectedCompany(company)}
-                      className="group relative overflow-hidden text-left p-6 bg-gradient-to-br from-[#121F3E] via-[#0D162C] to-[#080E1D] border border-white/10 hover:border-sky-400/70 rounded-xl card-3d-surface flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+                      className="card group relative overflow-hidden text-left p-6 bg-gradient-to-br from-[#121F3E] via-[#0D162C] to-[#080E1D] border border-white/10 hover:border-sky-400/70 rounded-xl card-3d-surface flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
                     >
-                      {/* Top cool sapphire sheen on hover */}
                       <span
                         aria-hidden="true"
                         className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-sky-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200"
                       />
 
-                      <div>
+                      <div className="w-full">
                         <div className="flex items-center justify-between gap-3">
                           <span className="font-mono tabular-nums text-xs font-semibold text-slate-400 group-hover:text-sky-300 transition-colors">
                             {group.code}.{company.index}
                           </span>
-                          <ArrowUpRight
+                          <svg
                             aria-hidden="true"
                             className="w-4 h-4 text-slate-500 group-hover:text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150"
-                          />
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            strokeWidth={2}
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
+                          </svg>
                         </div>
 
                         <h4 className="mt-3 text-base font-semibold text-white leading-snug">
@@ -245,7 +249,7 @@ export default function CompaniesSection({
                         </p>
                       </div>
 
-                      <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                      <div className="w-full mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
                         <span>{company.role}</span>
                         <span className="font-semibold text-sky-300 group-hover:text-white transition-colors">
                           View brief
@@ -258,38 +262,40 @@ export default function CompaniesSection({
             ))}
           </div>
         ) : (
-          <div className="mt-12 p-12 bg-gradient-to-b from-[#111C38] to-[#0A1020] border border-white/10 rounded-xl card-3d-surface text-center">
+          <div className="card mt-12 p-12 bg-gradient-to-b from-[#111C38] to-[#0A1020] border border-white/10 rounded-xl card-3d-surface text-center">
             <p className="font-display text-xl font-medium text-white">
               No matching enterprises found
             </p>
             <p className="mt-2 text-sm text-slate-300">
               Try clearing your filter or searching with a different keyword.
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveFilter('all');
-                setSearchQuery('');
-              }}
-              className="mt-5 inline-flex items-center px-4 py-2 text-sm font-semibold text-white btn-accent-3d rounded-md cursor-pointer"
-            >
-              Reset Filters
-            </button>
+            <div className="mt-5">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveFilter('all');
+                  setSearchQuery('');
+                }}
+                className="btn border-none px-4 py-2 text-sm font-semibold text-white btn-accent-3d rounded-md"
+              >
+                Reset Filters
+              </button>
+            </div>
           </div>
         )}
       </div>
 
-      {/* Enterprise Brief Modal */}
+      {/* DaisyUI Modal for Enterprise Brief */}
       {selectedCompany && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="company-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04060D]/85 backdrop-blur-sm"
+          className="modal modal-open bg-[#04060D]/80 backdrop-blur-sm"
           onClick={() => setSelectedCompany(null)}
         >
           <div
-            className="w-full max-w-lg bg-gradient-to-b from-[#111C38] to-[#080E1E] border border-white/15 rounded-xl shadow-[0_32px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden"
+            className="modal-box p-0 max-w-lg bg-gradient-to-b from-[#111C38] to-[#080E1E] border border-white/15 rounded-xl shadow-[0_32px_80px_-15px_rgba(0,0,0,0.85)] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-gradient-to-r from-[#050811] via-[#0F1F44] to-[#1D3B7A] px-6 py-5 flex items-start justify-between gap-4 border-b border-sky-400/30">
@@ -312,9 +318,11 @@ export default function CompaniesSection({
                 type="button"
                 onClick={() => setSelectedCompany(null)}
                 aria-label="Close enterprise brief"
-                className="p-2 -mr-1 text-slate-300 hover:text-white hover:bg-white/10 rounded-md transition-colors cursor-pointer"
+                className="btn btn-ghost btn-sm btn-square text-slate-300 hover:text-white"
               >
-                <X className="w-5 h-5" />
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
               </button>
             </div>
 
@@ -343,11 +351,11 @@ export default function CompaniesSection({
                 </p>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center justify-end gap-3">
+              <div className="modal-action mt-2 flex flex-wrap items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setSelectedCompany(null)}
-                  className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white border border-white/20 rounded-md transition-colors cursor-pointer"
+                  className="btn btn-outline btn-sm h-10 px-4 text-sm font-medium text-slate-300 hover:text-white border-white/20 rounded-md"
                 >
                   Close
                 </button>
@@ -358,7 +366,7 @@ export default function CompaniesSection({
                     setSelectedCompany(null);
                     onSelectCompanyForInquiry(company);
                   }}
-                  className="px-5 py-2 text-sm font-semibold text-white btn-accent-3d rounded-md cursor-pointer"
+                  className="btn border-none btn-sm h-10 px-5 text-sm font-semibold text-white btn-accent-3d rounded-md"
                 >
                   Inquire About Partnership
                 </button>

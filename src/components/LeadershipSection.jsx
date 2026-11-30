@@ -1,20 +1,8 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { LEADERSHIP_TIERS } from '../data/portfolioData';
 
-interface LeadershipSectionProps {
-  onInquireAboutOrganization: (organizationName: string, rank: string) => void;
-}
-
-export default function LeadershipSection({
-  onInquireAboutOrganization,
-}: LeadershipSectionProps) {
-  const [activeOrg, setActiveOrg] = useState<{
-    rank: string;
-    name: string;
-    domain: string;
-    focus: string;
-  }>({
+export default function LeadershipSection({ onInquireAboutOrganization }) {
+  const [activeOrg, setActiveOrg] = useState({
     rank: LEADERSHIP_TIERS[0].rank,
     ...LEADERSHIP_TIERS[0].organizations[0],
   });
@@ -50,8 +38,8 @@ export default function LeadershipSection({
               Beyond corporate boards, Anwar Hossain Rana serves in leadership and advisory capacities across national trade chambers, organic manufacturing associations, human rights organizations, and civic foundations.
             </p>
 
-            {/* Selected Organization 3D Showcase Card */}
-            <div className="mt-8 relative overflow-hidden p-7 bg-gradient-to-br from-[#070C18] via-[#102046] to-[#1A346E] border border-sky-400/35 rounded-xl shadow-[0_24px_55px_-14px_rgba(0,0,0,0.75)] text-white">
+            {/* DaisyUI Card: Selected Organization 3D Showcase */}
+            <div className="card mt-8 relative overflow-hidden p-7 bg-gradient-to-br from-[#070C18] via-[#102046] to-[#1A346E] border border-sky-400/35 rounded-xl shadow-[0_24px_55px_-14px_rgba(0,0,0,0.75)] text-white">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-20 -right-20 w-48 h-48 rounded-full opacity-35 blur-2xl"
@@ -78,7 +66,9 @@ export default function LeadershipSection({
                   className="inline-flex items-center gap-2 text-xs font-semibold text-sky-300 hover:text-white transition-colors cursor-pointer"
                 >
                   <span>Connect regarding {activeOrg.name}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-7-7l7 7-7 7" />
+                  </svg>
                 </button>
               </div>
             </div>
@@ -89,7 +79,6 @@ export default function LeadershipSection({
             {LEADERSHIP_TIERS.map((tier) => (
               <div key={tier.id} className="py-8 first:pt-6 last:pb-6">
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 items-start">
-                  {/* Rank Label */}
                   <div className="sm:col-span-4 flex items-baseline gap-2.5">
                     <span className="font-mono tabular-nums text-xs font-semibold text-sky-400">
                       {tier.tierOrder}
@@ -99,7 +88,6 @@ export default function LeadershipSection({
                     </h3>
                   </div>
 
-                  {/* Organizations List under Rank */}
                   <div className="sm:col-span-8 space-y-3">
                     {tier.organizations.map((org) => {
                       const isSelected =

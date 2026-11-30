@@ -1,11 +1,5 @@
-import { useState, type MouseEvent } from 'react';
-import { ArrowDownRight, ArrowRight, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
 import { EXECUTIVE_PROFILE } from '../data/portfolioData';
-
-interface HeroSectionProps {
-  onExploreCompanies: () => void;
-  onDirectContact: () => void;
-}
 
 const KPI_METRICS = [
   {
@@ -30,14 +24,11 @@ const KPI_METRICS = [
   },
 ];
 
-export default function HeroSection({
-  onExploreCompanies,
-  onDirectContact,
-}: HeroSectionProps) {
+export default function HeroSection({ onExploreCompanies, onDirectContact }) {
   const [imgError, setImgError] = useState(false);
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glowX: 50, glowY: 35 });
 
-  const handlePortraitMove = (e: MouseEvent<HTMLDivElement>) => {
+  const handlePortraitMove = (e) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
@@ -61,7 +52,7 @@ export default function HeroSection({
       id="overview"
       className="relative overflow-hidden bg-gradient-to-br from-[#04070E] via-[#09152E] to-[#0E2046] text-white border-b border-white/10"
     >
-      {/* Dimensional ambient studio lighting (Sapphire Blue & Cool Platinum) */}
+      {/* Dimensional ambient studio lighting */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-44 right-[-8%] w-[700px] h-[700px] rounded-full opacity-45 blur-3xl"
@@ -91,7 +82,7 @@ export default function HeroSection({
       />
 
       <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-14 lg:pt-12 lg:pb-20">
-        {/* Quiet Executive Facebook Presence Link */}
+        {/* Executive Facebook Presence Strip */}
         <div className="mb-10 pb-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs font-medium tracking-wider text-slate-400 uppercase">
             Bangladesh <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span> Executive Dossier
@@ -108,21 +99,21 @@ export default function HeroSection({
             <span className="font-mono tabular-nums text-sky-300">
               {EXECUTIVE_PROFILE.facebookFollowers} Followers
             </span>
-            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+            </svg>
           </a>
         </div>
 
         {/* 2-Column Stretched Executive Hero Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Left Column: Editorial Hierarchy & Executive Mandate */}
+          {/* Left Column */}
           <div className="lg:col-span-7 flex flex-col justify-between py-2">
             <div>
-              {/* Unboxed typographic kicker */}
               <p className="text-xs sm:text-sm font-semibold tracking-wider text-sky-400 uppercase">
                 Conglomerate Chairman <span aria-hidden="true" className="mx-1.5 text-slate-500">·</span> Managing Director &amp; CEO
               </p>
 
-              {/* Balanced Display Headline with Platinum-to-Ice-Blue Gradient */}
               <h1
                 className="mt-5 font-display font-semibold tracking-tight leading-[1.08] bg-gradient-to-r from-white via-slate-100 to-sky-200 bg-clip-text text-transparent"
                 style={{
@@ -133,15 +124,12 @@ export default function HeroSection({
                 {EXECUTIVE_PROFILE.name}
               </h1>
 
-              {/* Verified Facebook Motto */}
               <p className="mt-4 font-display italic text-lg sm:text-xl text-sky-300">
                 &ldquo;{EXECUTIVE_PROFILE.motto}&rdquo;
               </p>
 
-              {/* Gradient horizontal rule */}
               <div className="mt-5 h-[2px] w-24 bg-gradient-to-r from-[#3B82F6] via-[#93C5FD] to-transparent" />
 
-              {/* Executive Roles Summary */}
               <p className="mt-6 text-lg sm:text-xl font-medium text-slate-100 leading-relaxed max-w-2xl">
                 {EXECUTIVE_PROFILE.headline}
               </p>
@@ -150,7 +138,6 @@ export default function HeroSection({
                 {EXECUTIVE_PROFILE.bio}
               </p>
 
-              {/* Key Appointments Lineup */}
               <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10">
                 <div>
                   <p className="text-xs font-semibold text-sky-400">
@@ -179,24 +166,27 @@ export default function HeroSection({
               </div>
             </div>
 
-            {/* Primary 3D Sapphire CTA & Secondary Link */}
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={onExploreCompanies}
-                className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-white btn-accent-3d rounded-md whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+                className="btn border-none inline-flex items-center gap-2.5 px-6 h-12 text-sm font-semibold text-white btn-accent-3d rounded-md whitespace-nowrap shrink-0"
               >
                 <span>Explore Companies</span>
-                <ArrowRight className="w-4 h-4" />
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-7-7l7 7-7 7" />
+                </svg>
               </button>
 
               <button
                 type="button"
                 onClick={onDirectContact}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-slate-200 hover:text-white bg-gradient-to-r from-white/[0.06] to-white/[0.02] hover:from-white/[0.12] hover:to-white/[0.05] border border-white/20 hover:border-sky-400/70 rounded-md transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+                className="btn btn-outline inline-flex items-center gap-2 px-5 h-12 text-sm font-medium text-slate-200 hover:text-white bg-gradient-to-r from-white/[0.06] to-white/[0.02] hover:from-white/[0.12] hover:to-white/[0.05] border-white/20 hover:border-sky-400/70 rounded-md whitespace-nowrap shrink-0"
               >
                 <span>Direct Contact</span>
-                <ArrowDownRight className="w-4 h-4 text-sky-400" />
+                <svg className="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 7l10 10m0-6v6h-6" />
+                </svg>
               </button>
             </div>
           </div>
@@ -206,12 +196,11 @@ export default function HeroSection({
             <div
               onMouseMove={handlePortraitMove}
               onMouseLeave={handlePortraitLeave}
-              className="relative w-full min-h-[410px] sm:min-h-[470px] lg:min-h-full rounded-xl overflow-hidden bg-gradient-to-b from-[#173068] via-[#0C1836] to-[#04070E] border border-sky-400/35 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.85)] flex flex-col justify-end preserve-3d transition-transform duration-200 ease-out"
+              className="card relative w-full min-h-[410px] sm:min-h-[470px] lg:min-h-full rounded-xl overflow-hidden bg-gradient-to-b from-[#173068] via-[#0C1836] to-[#04070E] border border-sky-400/35 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.85)] flex flex-col justify-end preserve-3d transition-transform duration-200 ease-out"
               style={{
                 transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
               }}
             >
-              {/* Dynamic studio key-light responding to pointer */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 transition-opacity duration-200"
@@ -220,14 +209,12 @@ export default function HeroSection({
                 }}
               />
 
-              {/* Layered architectural 3D halo ring behind subject */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[56%] w-72 h-72 sm:w-80 sm:h-80 rounded-full border border-sky-400/30 bg-gradient-to-b from-sky-400/15 via-blue-700/10 to-transparent"
                 style={{ transform: 'translate3d(-50%, -56%, 10px)' }}
               />
 
-              {/* Inner specular architectural frame */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute top-4 left-4 right-4 bottom-4 border border-white/15 rounded-lg"
@@ -261,7 +248,6 @@ export default function HeroSection({
                 </div>
               )}
 
-              {/* Elevated 3D Nameplate Scrim */}
               <div
                 className="relative z-20 px-6 py-5 bg-gradient-to-t from-[#03050B] via-[#070D1C]/95 to-[#070D1C]/65 backdrop-blur-xs border-t border-sky-400/25"
                 style={{ transform: 'translateZ(36px)' }}
@@ -277,22 +263,22 @@ export default function HeroSection({
           </div>
         </div>
 
-        {/* Full-Width 4-Column 3D Elevated KPI Strip */}
+        {/* Full-Width 4-Column DaisyUI Stats / KPI Strip */}
         <div className="mt-12 lg:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {KPI_METRICS.map((metric) => (
             <div
               key={metric.label}
-              className="p-5 rounded-xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-[#172B59]/45 border border-white/10 border-t-white/20 card-3d-surface"
+              className="stat p-5 rounded-xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-[#172B59]/45 border border-white/10 border-t-white/20 card-3d-surface"
             >
               <div className="flex items-baseline gap-3">
-                <span className="font-mono tabular-nums text-3xl sm:text-4xl font-semibold bg-gradient-to-b from-white via-sky-200 to-blue-400 bg-clip-text text-transparent">
+                <span className="stat-value font-mono tabular-nums text-3xl sm:text-4xl font-semibold bg-gradient-to-b from-white via-sky-200 to-blue-400 bg-clip-text text-transparent">
                   {metric.value}
                 </span>
                 <span className="text-sm font-semibold text-white">
                   {metric.label}
                 </span>
               </div>
-              <p className="mt-1.5 text-xs text-slate-300">
+              <p className="stat-desc mt-1.5 text-xs text-slate-300 whitespace-normal">
                 {metric.detail}
               </p>
             </div>

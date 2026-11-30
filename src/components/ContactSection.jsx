@@ -1,10 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { Check, Copy, ExternalLink, Globe, Mail, Phone, Send } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { EXECUTIVE_PROFILE } from '../data/portfolioData';
-
-interface ContactSectionProps {
-  prefilledSubject?: string;
-}
 
 const SUBJECT_OPTIONS = [
   'General Executive Office',
@@ -14,8 +9,8 @@ const SUBJECT_OPTIONS = [
   'Chamber, Foundation & Public Speaking',
 ];
 
-export default function ContactSection({ prefilledSubject }: ContactSectionProps) {
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+export default function ContactSection({ prefilledSubject }) {
+  const [copiedKey, setCopiedKey] = useState(null);
 
   const [fullName, setFullName] = useState('');
   const [organization, setOrganization] = useState('');
@@ -23,15 +18,8 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
   const [phone, setPhone] = useState('');
   const [subject, setSubject] = useState(SUBJECT_OPTIONS[0]);
   const [message, setMessage] = useState('');
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [submittedData, setSubmittedData] = useState<{
-    fullName: string;
-    organization: string;
-    email: string;
-    phone: string;
-    subject: string;
-    message: string;
-  } | null>(null);
+  const [errorMessage, setErrorMessage] = useState(null);
+  const [submittedData, setSubmittedData] = useState(null);
 
   useEffect(() => {
     if (prefilledSubject) {
@@ -41,7 +29,7 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
     }
   }, [prefilledSubject]);
 
-  const handleCopy = async (key: string, value: string) => {
+  const handleCopy = async (key, value) => {
     try {
       await navigator.clipboard.writeText(value);
       setCopiedKey(key);
@@ -56,7 +44,7 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setErrorMessage(null);
 
@@ -158,10 +146,16 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                     className="py-5 flex items-center justify-between gap-4"
                   >
                     <div className="flex items-start gap-3.5">
-                      <Phone
+                      <svg
                         aria-hidden="true"
                         className="w-4 h-4 text-sky-400 mt-1 shrink-0"
-                      />
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                      </svg>
                       <div>
                         <p className="text-xs font-medium text-slate-400">
                           {phoneItem.label}
@@ -178,19 +172,9 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                     <button
                       type="button"
                       onClick={() => handleCopy(key, phoneItem.display)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:text-white bg-white/[0.04] border border-white/15 hover:border-sky-400 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="btn btn-xs h-8 px-3 bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 hover:border-sky-400 text-slate-200 hover:text-white rounded-md whitespace-nowrap shrink-0"
                     >
-                      {isCopied ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-sky-400" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          <span>Copy</span>
-                        </>
-                      )}
+                      {isCopied ? 'Copied' : 'Copy'}
                     </button>
                   </div>
                 );
@@ -199,10 +183,16 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
               {/* Official Email */}
               <div className="py-5 flex items-center justify-between gap-4">
                 <div className="flex items-start gap-3.5 min-w-0">
-                  <Mail
+                  <svg
                     aria-hidden="true"
                     className="w-4 h-4 text-sky-400 mt-1 shrink-0"
-                  />
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-slate-400">
                       Official Email
@@ -219,29 +209,25 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                 <button
                   type="button"
                   onClick={() => handleCopy('email', EXECUTIVE_PROFILE.email)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:text-white bg-white/[0.04] border border-white/15 hover:border-sky-400 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="btn btn-xs h-8 px-3 bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 hover:border-sky-400 text-slate-200 hover:text-white rounded-md whitespace-nowrap shrink-0"
                 >
-                  {copiedKey === 'email' ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-sky-400" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
+                  {copiedKey === 'email' ? 'Copied' : 'Copy'}
                 </button>
               </div>
 
               {/* Official Facebook Page */}
               <div className="py-5 flex items-center justify-between gap-4">
                 <div className="flex items-start gap-3.5 min-w-0">
-                  <Globe
+                  <svg
                     aria-hidden="true"
                     className="w-4 h-4 text-sky-400 mt-1 shrink-0"
-                  />
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                  </svg>
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-slate-400">
                       Official Facebook Page <span aria-hidden="true" className="mx-1">·</span> {EXECUTIVE_PROFILE.facebookFollowers} Followers
@@ -253,7 +239,9 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                       className="mt-1 inline-flex items-center gap-1.5 text-sm sm:text-base font-medium text-white hover:text-sky-300 transition-colors"
                     >
                       <span>Anwar Hossain Rana</span>
-                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                      </svg>
                     </a>
                   </div>
                 </div>
@@ -262,17 +250,17 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                   href={EXECUTIVE_PROFILE.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:text-white bg-white/[0.04] border border-white/15 hover:border-sky-400 rounded-md transition-colors whitespace-nowrap shrink-0"
+                  className="btn btn-xs h-8 px-3 bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 hover:border-sky-400 text-slate-200 hover:text-white rounded-md whitespace-nowrap shrink-0"
                 >
-                  <span>Visit Page</span>
+                  Visit Page
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Executive Inquiry Dispatch Form */}
+          {/* Right Column: DaisyUI Card Executive Inquiry Dispatch Form */}
           <div className="lg:col-span-7">
-            <div className="bg-gradient-to-br from-[#122042]/95 via-[#0C162E]/95 to-[#080F20]/95 border border-white/15 border-t-sky-400/40 rounded-xl p-6 sm:p-8 lg:p-10 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75)]">
+            <div className="card bg-gradient-to-br from-[#122042]/95 via-[#0C162E]/95 to-[#080F20]/95 border border-white/15 border-t-sky-400/40 rounded-xl p-6 sm:p-8 lg:p-10 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75)]">
               {!submittedData ? (
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
                   <div className="pb-4 border-b border-white/10">
@@ -287,9 +275,9 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                   {errorMessage && (
                     <div
                       role="alert"
-                      className="p-3.5 rounded-md bg-rose-950/60 border border-rose-400/40 text-sm text-rose-200"
+                      className="alert alert-error bg-rose-950/70 border border-rose-400/40 text-sm text-rose-200 rounded-md"
                     >
-                      {errorMessage}
+                      <span>{errorMessage}</span>
                     </div>
                   )}
 
@@ -308,7 +296,7 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g., Tariqul Islam"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#060911]/90 border border-white/15 rounded-md text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
+                        className="input input-bordered w-full text-sm bg-[#060911]/90 border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
                       />
                     </div>
 
@@ -325,7 +313,7 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                         value={organization}
                         onChange={(e) => setOrganization(e.target.value)}
                         placeholder="e.g., Managing Partner, Apex Holdings"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#060911]/90 border border-white/15 rounded-md text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
+                        className="input input-bordered w-full text-sm bg-[#060911]/90 border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
                       />
                     </div>
                   </div>
@@ -345,7 +333,7 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@company.com"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#060911]/90 border border-white/15 rounded-md text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
+                        className="input input-bordered w-full text-sm bg-[#060911]/90 border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
                       />
                     </div>
 
@@ -362,7 +350,7 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="01XXXXXXXXX"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#060911]/90 border border-white/15 rounded-md text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
+                        className="input input-bordered w-full text-sm bg-[#060911]/90 border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
                       />
                     </div>
                   </div>
@@ -380,7 +368,7 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                       type="text"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#060911]/90 border border-white/15 rounded-md text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
+                      className="input input-bordered w-full text-sm bg-[#060911]/90 border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
                     />
                     <datalist id="subject-presets">
                       {SUBJECT_OPTIONS.map((opt) => (
@@ -403,7 +391,7 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Outline your partnership proposal, meeting agenda, or official invitation..."
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#060911]/90 border border-white/15 rounded-md text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400 resize-y"
+                      className="textarea textarea-bordered w-full text-sm bg-[#060911]/90 border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400 resize-y"
                     />
                   </div>
 
@@ -413,9 +401,11 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                     </p>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white btn-accent-3d rounded-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+                      className="btn border-none inline-flex items-center gap-2 px-6 h-11 text-sm font-semibold text-white btn-accent-3d rounded-md"
                     >
-                      <Send className="w-4 h-4" />
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                      </svg>
                       <span>Prepare Inquiry</span>
                     </button>
                   </div>
@@ -459,15 +449,14 @@ export default function ContactSection({ prefilledSubject }: ContactSectionProps
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="px-4 py-2.5 text-sm font-medium text-slate-300 hover:text-white border border-white/15 rounded-md transition-colors cursor-pointer"
+                      className="btn btn-outline px-4 h-10 text-sm font-medium text-slate-300 hover:text-white border-white/15 rounded-md"
                     >
                       Compose Another
                     </button>
                     <a
                       href={buildMailtoHref()}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-semibold text-white btn-accent-3d rounded-md"
+                      className="btn border-none inline-flex items-center gap-2 px-6 h-10 text-sm font-semibold text-white btn-accent-3d rounded-md"
                     >
-                      <Mail className="w-4 h-4" />
                       <span>Send via Email Client</span>
                     </a>
                   </div>

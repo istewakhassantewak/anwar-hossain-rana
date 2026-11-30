@@ -1,39 +1,3 @@
-export interface CompanyItem {
-  id: string;
-  index: string;
-  name: string;
-  groupId: 'excellent' | 'lake-valley' | 'education-services';
-  groupName: string;
-  role: string;
-  sector: string;
-  location: string;
-  summary: string;
-}
-
-export interface CorporateGroup {
-  id: 'excellent' | 'lake-valley' | 'education-services';
-  title: string;
-  role: string;
-  code: string;
-  headquarters: string;
-  website?: string;
-  sectorFocus: string;
-  description: string;
-  companies: CompanyItem[];
-}
-
-export interface LeadershipTier {
-  id: string;
-  rank: string;
-  tierOrder: string;
-  organizations: {
-    name: string;
-    acronym?: string;
-    domain: string;
-    focus: string;
-  }[];
-}
-
 export const EXECUTIVE_PROFILE = {
   name: 'Anwar Hossain Rana',
   shortTitle: 'Group Chairman & Managing Director',
@@ -52,7 +16,7 @@ export const EXECUTIVE_PROFILE = {
   bio: 'Anwar Hossain Rana is a leading Bangladeshi entrepreneur and corporate strategist serving as Managing Director & CEO of Excellent Group, Chairman & CEO of Lake Valley Group, and Chairman & Director across premier educational and service institutions—championing youth empowerment, modern commerce, and sustainable urban development.',
 };
 
-export const CORPORATE_GROUPS: CorporateGroup[] = [
+export const CORPORATE_GROUPS = [
   {
     id: 'excellent',
     title: 'Excellent Group',
@@ -321,7 +285,7 @@ export const CORPORATE_GROUPS: CorporateGroup[] = [
   },
 ];
 
-export const LEADERSHIP_TIERS: LeadershipTier[] = [
+export const LEADERSHIP_TIERS = [
   {
     id: 'founder-chairman',
     rank: 'Founder & Chairman',
@@ -330,12 +294,14 @@ export const LEADERSHIP_TIERS: LeadershipTier[] = [
       {
         name: 'Man for Man Foundation',
         domain: 'Humanitarian & Social Welfare',
-        focus: 'Community upliftment, educational scholarships, and grassroots humanitarian relief initiatives across Bangladesh.',
+        focus:
+          'Community upliftment, educational scholarships, and grassroots humanitarian relief initiatives across Bangladesh.',
       },
       {
         name: 'Dhaka Royal Club',
         domain: 'Executive & Civic Fellowship',
-        focus: 'Premier networking and civic leadership forum connecting entrepreneurs, professionals, and community patrons.',
+        focus:
+          'Premier networking and civic leadership forum connecting entrepreneurs, professionals, and community patrons.',
       },
     ],
   },
@@ -347,7 +313,8 @@ export const LEADERSHIP_TIERS: LeadershipTier[] = [
       {
         name: 'Sreemangal Hill Station',
         domain: 'Regional Tourism & Hospitality',
-        focus: 'Strategic stewardship of hill-station hospitality and nature tourism in Bangladesh’s tea capital.',
+        focus:
+          'Strategic stewardship of hill-station hospitality and nature tourism in Bangladesh’s tea capital.',
       },
     ],
   },
@@ -360,13 +327,15 @@ export const LEADERSHIP_TIERS: LeadershipTier[] = [
         name: 'Bangladesh Organic Products Manufacturers Association (BOPMA)',
         acronym: 'BOPMA',
         domain: 'National Industry Association',
-        focus: 'Advancing organic manufacturing standards, regulatory advocacy, and export competitiveness for Bangladeshi producers.',
+        focus:
+          'Advancing organic manufacturing standards, regulatory advocacy, and export competitiveness for Bangladeshi producers.',
       },
       {
         name: 'World Human Rights Organization (WHRO)',
         acronym: 'WHRO',
         domain: 'Human Rights & Civic Advocacy',
-        focus: 'Championing human dignity, social equity, and civic protection through institutional outreach.',
+        focus:
+          'Championing human dignity, social equity, and civic protection through institutional outreach.',
       },
     ],
   },
@@ -378,7 +347,8 @@ export const LEADERSHIP_TIERS: LeadershipTier[] = [
       {
         name: 'CXO Global Alliance',
         domain: 'C-Suite Executive Network',
-        focus: 'Cross-border boardroom exchange and strategic leadership collaboration among chief executives.',
+        focus:
+          'Cross-border boardroom exchange and strategic leadership collaboration among chief executives.',
       },
     ],
   },
@@ -390,23 +360,27 @@ export const LEADERSHIP_TIERS: LeadershipTier[] = [
       {
         name: 'World Travelers Club',
         domain: 'Global Mobility & Cultural Exchange',
-        focus: 'International fellowship fostering cross-cultural trade and global business perspective.',
+        focus:
+          'International fellowship fostering cross-cultural trade and global business perspective.',
       },
       {
         name: 'JCI Bangladesh',
         domain: 'Young Active Citizens & Leadership',
-        focus: 'Empowering entrepreneurial civic impact and next-generation business leadership.',
+        focus:
+          'Empowering entrepreneurial civic impact and next-generation business leadership.',
       },
       {
         name: 'Dhaka Chamber of Commerce & Industry',
         acronym: 'DCCI',
         domain: 'Apex Trade & Commerce Chamber',
-        focus: 'Participating in national commercial policy, trade facilitation, and private-sector growth.',
+        focus:
+          'Participating in national commercial policy, trade facilitation, and private-sector growth.',
       },
       {
         name: 'Bangladesh Unani Medicine Owner Association',
         domain: 'Traditional Medicine Industry Body',
-        focus: 'Supporting quality standards, industry solidarity, and institutional growth for Unani medicine manufacturers.',
+        focus:
+          'Supporting quality standards, industry solidarity, and institutional growth for Unani medicine manufacturers.',
       },
     ],
   },

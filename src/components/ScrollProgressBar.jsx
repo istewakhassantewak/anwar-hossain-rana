@@ -4,7 +4,7 @@ export default function ScrollProgressBar() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    let frameId: number | null = null;
+    let frameId = null;
 
     const updateProgress = () => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
