@@ -138,6 +138,7 @@ export default function ContactSection({ prefilledSubject }) {
 
                   <LiquidButton
                     variant="secondary"
+                    liquidGL={false}
                     href={phoneItem.href}
                     ariaLabel={`Call ${phoneItem.display}`}
                     className="h-9 px-4 text-[11px]"
@@ -185,6 +186,7 @@ export default function ContactSection({ prefilledSubject }) {
 
                 <LiquidButton
                   variant="secondary"
+                  liquidGL={false}
                   href={`mailto:${EXECUTIVE_PROFILE.email}`}
                   ariaLabel={`Send direct email to ${EXECUTIVE_PROFILE.email}`}
                   className="h-9 px-4 text-[11px]"
@@ -236,6 +238,7 @@ export default function ContactSection({ prefilledSubject }) {
 
                 <LiquidButton
                   variant="secondary"
+                  liquidGL={false}
                   href={EXECUTIVE_PROFILE.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -421,6 +424,7 @@ export default function ContactSection({ prefilledSubject }) {
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                     <LiquidButton
                       variant="secondary"
+                      liquidGL={false}
                       onClick={handleReset}
                       className="px-5 h-11 text-xs"
                     >
