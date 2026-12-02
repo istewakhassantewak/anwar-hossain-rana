@@ -2,7 +2,7 @@ import { EXECUTIVE_PROFILE } from '../data/portfolioData';
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 bg-[#050507]/75 backdrop-blur-md text-slate-400 border-t border-white/10">
+    <footer className="bg-gradient-to-r from-[#03050B] via-[#070D1D] to-[#0A152E] text-slate-400 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div>
           <p className="font-display text-base font-semibold text-white">
@@ -21,23 +21,23 @@ export default function Footer() {
           aria-label="Footer Navigation"
           className="flex flex-wrap items-center gap-6 text-xs font-medium text-slate-300"
         >
-          <a href="#overview" className="hover:text-[#ff465a] transition-colors">
+          <a href="#overview" className="hover:text-sky-300 transition-colors">
             Overview
           </a>
-          <a href="#companies" className="hover:text-[#ff465a] transition-colors">
+          <a href="#companies" className="hover:text-sky-300 transition-colors">
             Companies
           </a>
-          <a href="#leadership" className="hover:text-[#ff465a] transition-colors">
+          <a href="#leadership" className="hover:text-sky-300 transition-colors">
             Leadership
           </a>
-          <a href="#contact" className="hover:text-[#ff465a] transition-colors">
+          <a href="#contact" className="hover:text-sky-300 transition-colors">
             Contact
           </a>
           <a
             href={EXECUTIVE_PROFILE.facebookUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#ff465a] transition-colors"
+            className="hover:text-sky-300 transition-colors"
           >
             Facebook
           </a>

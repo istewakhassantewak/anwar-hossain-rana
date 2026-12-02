@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { EXECUTIVE_PROFILE } from '../data/portfolioData';
-import LiquidButton from './LiquidButton';
 
 const NAV_LINKS = [
   { id: 'overview', label: 'Overview', href: '#overview' },
@@ -62,43 +61,42 @@ export default function Navbar({ onScheduleClick }) {
   }, []);
 
   const handleLinkClick = (sectionId) => {
-    lockUntilRef.current = Date.now() + 750;
+    lockUntilRef.current = Date.now() + 700;
     setActiveSection(sectionId);
     setMobileOpen(false);
   };
 
   const handlePrimaryAction = () => {
-    lockUntilRef.current = Date.now() + 750;
+    lockUntilRef.current = Date.now() + 700;
     setActiveSection('contact');
     setMobileOpen(false);
     onScheduleClick();
   };
 
   return (
-    <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3 pointer-events-none">
-      <div className="glass-nav pointer-events-auto max-w-7xl mx-auto rounded-2xl px-4 sm:px-7 min-h-16 flex items-center justify-between gap-8">
+    <header className="sticky top-0 z-40 bg-gradient-to-r from-[#04070F]/95 via-[#091329]/95 to-[#0D1B3B]/95 backdrop-blur-md border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.55)]">
+      <div className="navbar max-w-7xl mx-auto px-5 sm:px-8 min-h-16 justify-between gap-8">
         {/* Zone 1: Single-line brand wordmark with rounded executive portrait */}
         <a
           href="#overview"
           onClick={() => handleLinkClick('overview')}
-          className="inline-flex items-center gap-3 group whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff465a]"
+          className="inline-flex items-center gap-3 group whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
         >
-          <span className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden shrink-0 bg-gradient-to-b from-[#2b1015] via-[#14080b] to-[#050507] ring-1 ring-[#ff465a]/60 group-hover:ring-[#ff7887] shadow-[0_0_16px_rgba(255,30,56,0.34)] transition-all duration-200 flex items-center justify-center">
+          <span className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden shrink-0 bg-gradient-to-b from-[#1A397A] via-[#0E2048] to-[#050A17] ring-1 ring-sky-400/55 group-hover:ring-sky-300 shadow-[0_0_16px_rgba(56,189,248,0.28)] transition-all duration-200 flex items-center justify-center">
             {!avatarError ? (
               <img
                 src={EXECUTIVE_PROFILE.portraitPath}
                 alt={EXECUTIVE_PROFILE.name}
-                referrerPolicy="no-referrer"
                 onError={() => setAvatarError(true)}
                 className="w-full h-full object-cover object-top scale-[1.8] origin-[34%_8%] select-none"
               />
             ) : (
-              <span className="font-display text-xs font-semibold text-[#ff7887]">
+              <span className="font-display text-xs font-semibold text-sky-300">
                 AHR
               </span>
             )}
           </span>
-          <span className="font-display text-base sm:text-xl font-semibold tracking-tight text-white group-hover:text-rose-100 transition-colors">
+          <span className="font-display text-base sm:text-xl font-semibold tracking-tight text-white group-hover:text-sky-100 transition-colors">
             {EXECUTIVE_PROFILE.name}
           </span>
         </a>
@@ -116,10 +114,10 @@ export default function Navbar({ onScheduleClick }) {
                 href={link.href}
                 onClick={() => handleLinkClick(link.id)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative py-1.5 transition-colors duration-200 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:bg-[#ff2a3b] after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff465a] ${
+                className={`relative py-1.5 transition-colors duration-150 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:bg-gradient-to-r after:from-sky-400 after:to-blue-500 after:transition-all after:duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400 ${
                   isActive
-                    ? 'text-white font-semibold after:w-full after:h-[2px] after:shadow-[0_0_10px_rgba(255,42,59,0.85)]'
-                    : 'text-slate-400 hover:text-white after:w-0 hover:after:w-full after:h-[1.5px]'
+                    ? 'text-sky-300 font-semibold after:w-full after:h-[2px] after:shadow-[0_0_10px_rgba(56,189,248,0.7)]'
+                    : 'text-slate-300 hover:text-white after:w-0 hover:after:w-full after:h-[1.5px]'
                 }`}
               >
                 {link.label}
@@ -130,13 +128,13 @@ export default function Navbar({ onScheduleClick }) {
 
         {/* Zone 3: 1 primary action */}
         <div className="flex items-center gap-3 shrink-0">
-          <LiquidButton
-            variant="primary"
+          <button
+            type="button"
             onClick={handlePrimaryAction}
-            className="hidden sm:inline-flex px-5 h-9.5 text-[11px]"
+            className="btn btn-sm border-none hidden sm:inline-flex items-center justify-center px-4 h-9 text-xs font-semibold tracking-wide text-white btn-accent-3d rounded-md whitespace-nowrap shrink-0"
           >
             Schedule Meeting
-          </LiquidButton>
+          </button>
 
           <button
             type="button"
@@ -160,7 +158,7 @@ export default function Navbar({ onScheduleClick }) {
 
       {/* Mobile Dropdown Navigation */}
       {mobileOpen && (
-        <div className="md:hidden pointer-events-auto glass-panel-static max-w-7xl mx-auto mt-2 rounded-2xl px-4 py-4 space-y-1">
+        <div className="md:hidden bg-gradient-to-b from-[#070B16] to-[#0B142B] border-t border-white/10 px-5 py-4 space-y-1">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -169,10 +167,10 @@ export default function Navbar({ onScheduleClick }) {
                 href={link.href}
                 onClick={() => handleLinkClick(link.id)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`block py-2.5 px-3.5 rounded-xl text-sm transition-colors ${
+                className={`block py-2.5 pl-3 rounded-r-md text-sm transition-colors border-l-2 ${
                   isActive
-                    ? 'font-semibold text-white bg-[#d81e2f]/20 ring-1 ring-[#ff465a]/40'
-                    : 'font-medium text-slate-300 hover:text-white hover:bg-white/5'
+                    ? 'font-semibold text-sky-300 border-sky-400 bg-sky-500/10'
+                    : 'font-medium text-slate-200 hover:text-sky-300 border-transparent'
                 }`}
               >
                 {link.label}
@@ -180,13 +178,13 @@ export default function Navbar({ onScheduleClick }) {
             );
           })}
           <div className="pt-3">
-            <LiquidButton
-              variant="primary"
+            <button
+              type="button"
               onClick={handlePrimaryAction}
-              className="w-full h-11 px-4 text-xs"
+              className="btn border-none w-full py-2.5 px-4 text-sm font-semibold text-white btn-accent-3d rounded-md"
             >
               Schedule Meeting
-            </LiquidButton>
+            </button>
           </div>
         </div>
       )}

@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import Background3D from './components/Background3D';
-import SparkCursor from './components/SparkCursor';
 import ScrollProgressBar from './components/ScrollProgressBar';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
@@ -30,19 +28,11 @@ export default function App() {
   };
 
   return (
-    <div className="relative isolate min-h-screen flex flex-col bg-[#07070a] text-slate-100 overflow-x-clip">
-      <Background3D />
-
-      <div className="ambient" aria-hidden="true">
-        <i className="o1" />
-        <i className="o3" />
-      </div>
-
-      <SparkCursor />
+    <div className="min-h-screen flex flex-col bg-[#04070E] text-slate-100">
       <ScrollProgressBar />
       <Navbar onScheduleClick={() => scrollToSection('contact')} />
 
-      <main className="relative z-10 flex-1">
+      <main className="flex-1">
         <HeroSection
           onExploreCompanies={() => scrollToSection('companies')}
           onDirectContact={() => scrollToSection('contact')}

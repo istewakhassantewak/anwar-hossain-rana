@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { EXECUTIVE_PROFILE } from '../data/portfolioData';
-import LiquidButton from './LiquidButton';
 
 export default function ContactSection({ prefilledSubject }) {
   const [fullName, setFullName] = useState('');
@@ -81,26 +80,29 @@ export default function ContactSection({ prefilledSubject }) {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden py-20 lg:py-28 bg-transparent text-white"
+      className="relative overflow-hidden py-20 lg:py-28 bg-gradient-to-b from-[#060B17] via-[#0A152C] to-[#04070E] text-white"
     >
       <div
         aria-hidden="true"
-        className="red-halo absolute top-0 left-1/3 w-[560px] h-[560px] opacity-40"
+        className="pointer-events-none absolute top-0 left-1/3 w-[560px] h-[560px] rounded-full opacity-35 blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(59,130,246,0.22) 0%, rgba(29,78,216,0.18) 45%, transparent 72%)',
+        }}
       />
       <div className="relative max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Direct Executive Secretariat Contact */}
           <div className="lg:col-span-5">
-            <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#ff2a3b]">
+            <p className="text-xs font-semibold tracking-wider uppercase text-sky-400">
               03. Executive Secretariat
             </p>
             <h2
-              className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-white via-slate-100 to-rose-200 bg-clip-text text-transparent"
+              className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-white via-slate-100 to-sky-200 bg-clip-text text-transparent"
               style={{ textWrap: 'balance' }}
             >
               Direct Office &amp; Corporate Inquiries
             </h2>
-            <div className="mt-4 h-1 w-20 bg-[#d81e2f] rounded-full" />
             <p className="mt-4 text-base text-slate-300 leading-relaxed">
               For joint ventures, institutional collaborations, real estate advisory, or official engagements with Anwar Hossain Rana, connect directly via telephone, email, or his official Facebook presence.
             </p>
@@ -115,7 +117,7 @@ export default function ContactSection({ prefilledSubject }) {
                   <div className="flex items-start gap-3.5">
                     <svg
                       aria-hidden="true"
-                      className="w-4 h-4 text-[#ff465a] mt-1 shrink-0"
+                      className="w-4 h-4 text-sky-400 mt-1 shrink-0"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -129,22 +131,21 @@ export default function ContactSection({ prefilledSubject }) {
                       </p>
                       <a
                         href={phoneItem.href}
-                        className="mt-1 block font-mono tabular-nums text-lg font-medium text-white hover:text-[#ff7887] transition-colors"
+                        className="mt-1 block font-mono tabular-nums text-lg font-medium text-white hover:text-sky-300 transition-colors"
                       >
                         {phoneItem.display}
                       </a>
                     </div>
                   </div>
 
-                  <LiquidButton
-                    variant="secondary"
+                  <a
                     href={phoneItem.href}
-                    ariaLabel={`Call ${phoneItem.display}`}
-                    className="h-9 px-4 text-[11px]"
+                    aria-label={`Call ${phoneItem.display}`}
+                    className="btn btn-xs h-8 px-3 bg-white/[0.04] hover:bg-sky-500/20 border border-white/15 hover:border-sky-400 text-slate-200 hover:text-white rounded-md whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
                   >
                     <svg
                       aria-hidden="true"
-                      className="w-3.5 h-3.5 text-[#ff465a]"
+                      className="w-3.5 h-3.5 text-sky-400"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -153,7 +154,7 @@ export default function ContactSection({ prefilledSubject }) {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                     <span>Call</span>
-                  </LiquidButton>
+                  </a>
                 </div>
               ))}
 
@@ -162,7 +163,7 @@ export default function ContactSection({ prefilledSubject }) {
                 <div className="flex items-start gap-3.5 min-w-0">
                   <svg
                     aria-hidden="true"
-                    className="w-4 h-4 text-[#ff465a] mt-1 shrink-0"
+                    className="w-4 h-4 text-sky-400 mt-1 shrink-0"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -176,22 +177,21 @@ export default function ContactSection({ prefilledSubject }) {
                     </p>
                     <a
                       href={`mailto:${EXECUTIVE_PROFILE.email}`}
-                      className="mt-1 block text-sm sm:text-base font-medium text-white hover:text-[#ff7887] transition-colors truncate"
+                      className="mt-1 block text-sm sm:text-base font-medium text-white hover:text-sky-300 transition-colors truncate"
                     >
                       {EXECUTIVE_PROFILE.email}
                     </a>
                   </div>
                 </div>
 
-                <LiquidButton
-                  variant="secondary"
+                <a
                   href={`mailto:${EXECUTIVE_PROFILE.email}`}
-                  ariaLabel={`Send direct email to ${EXECUTIVE_PROFILE.email}`}
-                  className="h-9 px-4 text-[11px]"
+                  aria-label={`Send direct email to ${EXECUTIVE_PROFILE.email}`}
+                  className="btn btn-xs h-8 px-3 bg-white/[0.04] hover:bg-sky-500/20 border border-white/15 hover:border-sky-400 text-slate-200 hover:text-white rounded-md whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
                 >
                   <svg
                     aria-hidden="true"
-                    className="w-3.5 h-3.5 text-[#ff465a]"
+                    className="w-3.5 h-3.5 text-sky-400"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -200,7 +200,7 @@ export default function ContactSection({ prefilledSubject }) {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                   <span>Direct Mail</span>
-                </LiquidButton>
+                </a>
               </div>
 
               {/* Official Facebook Page */}
@@ -208,7 +208,7 @@ export default function ContactSection({ prefilledSubject }) {
                 <div className="flex items-start gap-3.5 min-w-0">
                   <svg
                     aria-hidden="true"
-                    className="w-4 h-4 text-[#ff465a] mt-1 shrink-0"
+                    className="w-4 h-4 text-sky-400 mt-1 shrink-0"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -224,7 +224,7 @@ export default function ContactSection({ prefilledSubject }) {
                       href={EXECUTIVE_PROFILE.facebookUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-1.5 text-sm sm:text-base font-medium text-white hover:text-[#ff7887] transition-colors"
+                      className="mt-1 inline-flex items-center gap-1.5 text-sm sm:text-base font-medium text-white hover:text-sky-300 transition-colors"
                     >
                       <span>Anwar Hossain Rana</span>
                       <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
@@ -234,27 +234,21 @@ export default function ContactSection({ prefilledSubject }) {
                   </div>
                 </div>
 
-                <LiquidButton
-                  variant="secondary"
+                <a
                   href={EXECUTIVE_PROFILE.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-9 px-4 text-[11px]"
+                  className="btn btn-xs h-8 px-3 bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 hover:border-sky-400 text-slate-200 hover:text-white rounded-md whitespace-nowrap shrink-0"
                 >
                   Visit Page
-                </LiquidButton>
+                </a>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Liquid Glass Executive Inquiry Dispatch Form */}
-          <div className="lg:col-span-7 relative">
-            <div
-              aria-hidden="true"
-              className="red-halo"
-              style={{ inset: '-14% -10%' }}
-            />
-            <div className="card relative z-10 glass-panel-card rounded-3xl p-6 sm:p-8 lg:p-10">
+          {/* Right Column: DaisyUI Card Executive Inquiry Dispatch Form */}
+          <div className="lg:col-span-7">
+            <div className="card bg-gradient-to-br from-[#122042]/95 via-[#0C162E]/95 to-[#080F20]/95 border border-white/15 border-t-sky-400/40 rounded-xl p-6 sm:p-8 lg:p-10 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75)]">
               {!submittedData ? (
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
                   <div className="pb-4 border-b border-white/10">
@@ -269,7 +263,7 @@ export default function ContactSection({ prefilledSubject }) {
                   {errorMessage && (
                     <div
                       role="alert"
-                      className="alert alert-error bg-rose-950/70 border border-rose-400/40 text-sm text-rose-200 rounded-xl"
+                      className="alert alert-error bg-rose-950/70 border border-rose-400/40 text-sm text-rose-200 rounded-md"
                     >
                       <span>{errorMessage}</span>
                     </div>
@@ -281,7 +275,7 @@ export default function ContactSection({ prefilledSubject }) {
                         htmlFor="inquiry-name"
                         className="block text-xs font-medium text-slate-300 mb-2"
                       >
-                        Full Name <span className="text-[#ff465a]">*</span>
+                        Full Name <span className="text-sky-400">*</span>
                       </label>
                       <input
                         id="inquiry-name"
@@ -290,7 +284,7 @@ export default function ContactSection({ prefilledSubject }) {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g., Tariqul Islam"
-                        className="input glass-input w-full text-sm text-white placeholder:text-slate-500 focus:outline-none rounded-xl"
+                        className="input input-bordered w-full text-sm bg-[#060911]/90 border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
                       />
                     </div>
 
@@ -307,7 +301,7 @@ export default function ContactSection({ prefilledSubject }) {
                         value={organization}
                         onChange={(e) => setOrganization(e.target.value)}
                         placeholder="e.g., Managing Partner, Apex Holdings"
-                        className="input glass-input w-full text-sm text-white placeholder:text-slate-500 focus:outline-none rounded-xl"
+                        className="input input-bordered w-full text-sm bg-[#060911]/90 border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
                       />
                     </div>
                   </div>
@@ -318,7 +312,7 @@ export default function ContactSection({ prefilledSubject }) {
                         htmlFor="inquiry-email"
                         className="block text-xs font-medium text-slate-300 mb-2"
                       >
-                        Email Address <span className="text-[#ff465a]">*</span>
+                        Email Address <span className="text-sky-400">*</span>
                       </label>
                       <input
                         id="inquiry-email"
@@ -327,7 +321,7 @@ export default function ContactSection({ prefilledSubject }) {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@company.com"
-                        className="input glass-input w-full text-sm text-white placeholder:text-slate-500 focus:outline-none rounded-xl"
+                        className="input input-bordered w-full text-sm bg-[#060911]/90 border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
                       />
                     </div>
 
@@ -344,7 +338,7 @@ export default function ContactSection({ prefilledSubject }) {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="01XXXXXXXXX"
-                        className="input glass-input w-full text-sm text-white placeholder:text-slate-500 focus:outline-none rounded-xl"
+                        className="input input-bordered w-full text-sm bg-[#060911]/90 border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
                       />
                     </div>
                   </div>
@@ -354,7 +348,7 @@ export default function ContactSection({ prefilledSubject }) {
                       htmlFor="inquiry-message"
                       className="block text-xs font-medium text-slate-300 mb-2"
                     >
-                      Brief / Agenda <span className="text-[#ff465a]">*</span>
+                      Brief / Agenda <span className="text-sky-400">*</span>
                     </label>
                     <textarea
                       id="inquiry-message"
@@ -363,7 +357,7 @@ export default function ContactSection({ prefilledSubject }) {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Outline your partnership proposal, meeting agenda, or official invitation..."
-                      className="textarea glass-input w-full text-sm text-white placeholder:text-slate-500 focus:outline-none resize-y rounded-xl"
+                      className="textarea textarea-bordered w-full text-sm bg-[#060911]/90 border-white/15 text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400 resize-y"
                     />
                   </div>
 
@@ -371,22 +365,21 @@ export default function ContactSection({ prefilledSubject }) {
                     <p className="text-xs text-slate-400">
                       Direct dispatch to {EXECUTIVE_PROFILE.email}
                     </p>
-                    <LiquidButton
-                      variant="primary"
+                    <button
                       type="submit"
-                      className="px-7 h-12 text-xs"
+                      className="btn border-none inline-flex items-center gap-2 px-6 h-11 text-sm font-semibold text-white btn-accent-3d rounded-md"
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
                       </svg>
                       <span>Prepare Inquiry</span>
-                    </LiquidButton>
+                    </button>
                   </div>
                 </form>
               ) : (
                 <div className="space-y-6">
                   <div className="pb-4 border-b border-white/10">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#ff7887]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
                       Inquiry Ready for Dispatch
                     </p>
                     <h3 className="mt-2 font-display text-2xl font-semibold text-white">
@@ -397,7 +390,7 @@ export default function ContactSection({ prefilledSubject }) {
                     </p>
                   </div>
 
-                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm bg-[#050507]/90 border border-white/10 rounded-2xl p-5">
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm bg-[#060911]/90 border border-white/10 rounded-lg p-5">
                     <div>
                       <dt className="text-xs text-slate-400">Name</dt>
                       <dd className="mt-1 font-medium text-white">
@@ -419,20 +412,19 @@ export default function ContactSection({ prefilledSubject }) {
                   </dl>
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                    <LiquidButton
-                      variant="secondary"
+                    <button
+                      type="button"
                       onClick={handleReset}
-                      className="px-5 h-11 text-xs"
+                      className="btn btn-outline px-4 h-10 text-sm font-medium text-slate-300 hover:text-white border-white/15 rounded-md"
                     >
                       Compose Another
-                    </LiquidButton>
-                    <LiquidButton
-                      variant="primary"
+                    </button>
+                    <a
                       href={buildMailtoHref()}
-                      className="px-7 h-11 text-xs"
+                      className="btn border-none inline-flex items-center gap-2 px-6 h-10 text-sm font-semibold text-white btn-accent-3d rounded-md"
                     >
                       <span>Send via Email Client</span>
-                    </LiquidButton>
+                    </a>
                   </div>
                 </div>
               )}
