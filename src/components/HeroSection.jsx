@@ -1,32 +1,108 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { EXECUTIVE_PROFILE } from '../data/portfolioData';
 
 const KPI_METRICS = [
   {
-    value: '05',
-    label: 'Portfolio Divisions',
-    detail: 'Excellent · Lake Valley · Institutes · Media · Portals',
+    target: 5,
+    padTwo: true,
+    suffix: '',
+    label: 'Business Groups',
+    detail: 'Consumer Goods, Real Estate, Schools, Film & News',
   },
   {
-    value: '24',
-    label: 'Active Enterprises',
-    detail: 'FMCG · Real Estate · EFLIX · News Portals · Schools',
+    target: 24,
+    padTwo: true,
+    suffix: '',
+    label: 'Total Companies',
+    detail: 'Food, Health, Housing, Schools, EFLIX & News Portals',
   },
   {
-    value: '11',
-    label: 'Civic & Chamber Roles',
-    detail: 'BOPMA · DCCI · WHRO · BFPDA (EFLIX)',
+    target: 11,
+    padTwo: true,
+    suffix: '',
+    label: 'Leadership Roles',
+    detail: 'Foundations, Business Chambers & Associations',
   },
   {
-    value: '9,327+',
-    label: 'Facebook Community',
-    detail: '10,667+ talking about innovation & growth',
+    target: 9327,
+    padTwo: false,
+    suffix: '+',
+    label: 'Facebook Followers',
+    detail: '10,667+ active interactions online',
   },
 ];
+
+function formatMetricValue(value, metric) {
+  const rounded = Math.round(value);
+  const formatted = metric.padTwo
+    ? String(rounded).padStart(2, '0')
+    : rounded.toLocaleString('en-US');
+  return `${formatted}${metric.suffix}`;
+}
 
 export default function HeroSection({ onExploreCompanies, onDirectContact }) {
   const [imgError, setImgError] = useState(false);
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glowX: 50, glowY: 35 });
+  const [kpiValues, setKpiValues] = useState(() => KPI_METRICS.map(() => 0));
+  const kpiRef = useRef(null);
+  const hasAnimatedRef = useRef(false);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      setKpiValues(KPI_METRICS.map((m) => m.target));
+      hasAnimatedRef.current = true;
+      return;
+    }
+
+    let rafId = 0;
+
+    const startCountUp = () => {
+      if (hasAnimatedRef.current) return;
+      hasAnimatedRef.current = true;
+      const duration = 1200;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        setKpiValues(KPI_METRICS.map((m) => m.target * eased));
+        if (t < 1) {
+          rafId = window.requestAnimationFrame(step);
+        } else {
+          setKpiValues(KPI_METRICS.map((m) => m.target));
+        }
+      };
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    const node = kpiRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      startCountUp();
+      return () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          startCountUp();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const handlePortraitMove = (e) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -280,15 +356,18 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
         </div>
 
         {/* Full-Width 4-Column DaisyUI Stats / KPI Strip */}
-        <div className="mt-12 lg:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {KPI_METRICS.map((metric) => (
+        <div
+          ref={kpiRef}
+          className="mt-12 lg:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+        >
+          {KPI_METRICS.map((metric, idx) => (
             <div
               key={metric.label}
               className="stat p-5 rounded-xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-[#172B59]/45 border border-white/10 border-t-white/20 card-3d-surface"
             >
               <div className="flex items-baseline gap-3">
                 <span className="stat-value font-mono tabular-nums text-3xl sm:text-4xl font-semibold bg-gradient-to-b from-white via-sky-200 to-blue-400 bg-clip-text text-transparent">
-                  {metric.value}
+                  {formatMetricValue(kpiValues[idx], metric)}
                 </span>
                 <span className="text-sm font-semibold text-white">
                   {metric.label}
