@@ -32,7 +32,7 @@
 
 @theme {
   --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -75,6 +75,8 @@
 }
 
 .btn-accent-3d {
+  color: #ffffff;
+  cursor: pointer;
   background: linear-gradient(135deg, #3B82F6 0%, #2563EB 52%, #1D4ED8 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),

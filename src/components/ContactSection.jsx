@@ -367,7 +367,7 @@ export default function ContactSection({ prefilledSubject }) {
                     </p>
                     <button
                       type="submit"
-                      className="btn border-none inline-flex items-center gap-2 px-6 h-11 text-sm font-semibold text-white btn-accent-3d rounded-md"
+                      className="btn border-none inline-flex items-center gap-2 px-6 h-11 text-sm font-semibold text-white btn-accent-3d rounded-md whitespace-nowrap shrink-0"
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
@@ -415,13 +415,13 @@ export default function ContactSection({ prefilledSubject }) {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="btn btn-outline px-4 h-10 text-sm font-medium text-slate-300 hover:text-white border-white/15 rounded-md"
+                      className="btn btn-outline px-4 h-10 text-sm font-medium text-slate-300 hover:text-white border-white/15 rounded-md whitespace-nowrap shrink-0"
                     >
                       Compose Another
                     </button>
                     <a
                       href={buildMailtoHref()}
-                      className="btn border-none inline-flex items-center gap-2 px-6 h-10 text-sm font-semibold text-white btn-accent-3d rounded-md"
+                      className="btn border-none inline-flex items-center gap-2 px-6 h-10 text-sm font-semibold text-white btn-accent-3d rounded-md whitespace-nowrap shrink-0"
                     >
                       <span>Send via Email Client</span>
                     </a>

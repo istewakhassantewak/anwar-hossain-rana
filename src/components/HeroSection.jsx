@@ -3,19 +3,19 @@ import { EXECUTIVE_PROFILE } from '../data/portfolioData';
 
 const KPI_METRICS = [
   {
-    value: '03',
-    label: 'Corporate Groups',
-    detail: 'Excellent Group · Lake Valley · Education',
+    value: '04',
+    label: 'Portfolio Divisions',
+    detail: 'Excellent · Lake Valley · Education · Media',
   },
   {
-    value: '19',
+    value: '20',
     label: 'Active Enterprises',
-    detail: 'FMCG · Unani · Real Estate · Schools',
+    detail: 'FMCG · Unani · Real Estate · EFLIX · Schools',
   },
   {
-    value: '10',
+    value: '11',
     label: 'Civic & Chamber Roles',
-    detail: 'BOPMA · DCCI · WHRO · Man for Man',
+    detail: 'BOPMA · DCCI · WHRO · BFPDA (EFLIX)',
   },
   {
     value: '9,327+',
@@ -85,7 +85,7 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
         {/* Executive Facebook Presence Strip */}
         <div className="mb-10 pb-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs font-medium tracking-wider text-slate-400 uppercase">
-            Bangladesh <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span> Executive Dossier
+            {EXECUTIVE_PROFILE.country} <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span> Blood Group: <span className="font-mono tabular-nums text-sky-300">{EXECUTIVE_PROFILE.bloodGroup}</span> <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span> Executive Dossier
           </p>
 
           <a
@@ -138,7 +138,7 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
                 {EXECUTIVE_PROFILE.bio}
               </p>
 
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10">
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-6 border-t border-white/10">
                 <div>
                   <p className="text-xs font-semibold text-sky-400">
                     Excellent Group
@@ -161,6 +161,14 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
                   </p>
                   <p className="mt-1 text-sm font-semibold text-white">
                     Chairman &amp; Director
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold text-sky-400">
+                    Media &amp; Film (EFLIX)
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-white">
+                    Producer-Distributors
                   </p>
                 </div>
               </div>
@@ -256,7 +264,7 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
                   {EXECUTIVE_PROFILE.name}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-300">
-                  {EXECUTIVE_PROFILE.shortTitle} <span aria-hidden="true" className="mx-1 text-sky-400">·</span> Dhaka, Bangladesh
+                  {EXECUTIVE_PROFILE.shortTitle} <span aria-hidden="true" className="mx-1 text-sky-400">·</span> Dhaka, Bangladesh <span aria-hidden="true" className="mx-1 text-sky-400">·</span> Blood Group: <span className="font-mono tabular-nums text-sky-300">{EXECUTIVE_PROFILE.bloodGroup}</span>
                 </p>
               </div>
             </div>

@@ -3,6 +3,7 @@ export const EXECUTIVE_PROFILE = {
   shortTitle: 'Group Chairman & Managing Director',
   portraitPath: '/assets/aistudio/Sir-removebg-preview_90b112e8.png',
   country: 'Bangladesh',
+  bloodGroup: 'O+',
   motto: 'Passionate about innovation and success.',
   facebookUrl: 'https://www.facebook.com/profile.php?id=61589213753498',
   facebookFollowers: '9,327+',
@@ -283,6 +284,50 @@ export const CORPORATE_GROUPS = [
       },
     ],
   },
+  {
+    id: 'media',
+    title: 'Media & Film Production',
+    role: 'Associate Member · Producer-Distributors',
+    code: '04',
+    headquarters: '175 Skylark Point (7th Floor), Bijoynagar, Dhaka-1000',
+    sectorFocus: 'Motion Picture Production · Distribution · Film Association',
+    description:
+      'Accredited film production and distribution initiative represented through EFLIX under the Bangladesh Film Producers Distributors Association.',
+    companies: [
+      {
+        id: 'md-1',
+        index: '01',
+        name: 'EFLIX',
+        groupId: 'media',
+        groupName: 'Media & Film Production',
+        role: 'Associate Member · Producer-Distributors',
+        sector: 'Film Production & Distribution',
+        location: '175 Skylark Point (7th Floor), Bijoynagar, Dhaka-1000',
+        summary:
+          'Film production house EFLIX operating under বাংলাদেশ চলচ্চিত্র প্রযোজক পরিবেশক সমিতি (Bangladesh Film Producers Distributors Association) as an accredited Producer-Distributors Associate Member.',
+        details: [
+          {
+            label: 'সংগঠন (Organization)',
+            value:
+              'বাংলাদেশ চলচ্চিত্র প্রযোজক পরিবেশক সমিতি (Bangladesh Film Producers Distributors Association)',
+            fullWidth: true,
+          },
+          { label: 'নাম (Name)', value: 'Anwar Hossain Rana' },
+          { label: 'ক্যাটেগরি (Category)', value: 'Producer-Distributors' },
+          { label: 'ID Number', value: '630 110 398', mono: true },
+          { label: 'Designation', value: 'Associate Member' },
+          { label: 'Date of Expiry', value: '30-12-2027', mono: true },
+          { label: 'Production House', value: 'EFLIX' },
+          {
+            label: 'Office Address',
+            value:
+              'Bangladesh Film Producers Distributors Association, 175 Skylark Point (7th Floor), Shahid Syed Nazrul Islam Sarani, Bijoynagar, Dhaka-1000',
+            fullWidth: true,
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export const LEADERSHIP_TIERS = [
@@ -384,4 +429,20 @@ export const LEADERSHIP_TIERS = [
       },
     ],
   },
+  {
+    id: 'associate-member',
+    rank: 'Associate Member',
+    tierOrder: '06',
+    organizations: [
+      {
+        name: 'Bangladesh Film Producers Distributors Association (EFLIX)',
+        nativeName: 'বাংলাদেশ চলচ্চিত্র প্রযোজক পরিবেশক সমিতি',
+        acronym: 'BFPDA',
+        domain: 'Producer-Distributors · EFLIX',
+        focus:
+          'Accredited Associate Member (ID: 630 110 398, Category: Producer-Distributors) representing EFLIX production house at 175 Skylark Point (7th Floor), Shahid Syed Nazrul Islam Sarani, Bijoynagar, Dhaka-1000.',
+      },
+    ],
+  },
 ];
+

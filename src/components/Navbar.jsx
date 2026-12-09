@@ -167,10 +167,10 @@ export default function Navbar({ onScheduleClick }) {
                 href={link.href}
                 onClick={() => handleLinkClick(link.id)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`block py-2.5 pl-3 rounded-r-md text-sm transition-colors border-l-2 ${
+                className={`block py-2.5 px-3 rounded-md text-sm transition-colors ${
                   isActive
-                    ? 'font-semibold text-sky-300 border-sky-400 bg-sky-500/10'
-                    : 'font-medium text-slate-200 hover:text-sky-300 border-transparent'
+                    ? 'font-semibold text-sky-300 bg-sky-500/15'
+                    : 'font-medium text-slate-200 hover:text-sky-300 hover:bg-white/[0.04]'
                 }`}
               >
                 {link.label}

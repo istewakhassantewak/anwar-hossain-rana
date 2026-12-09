@@ -35,7 +35,7 @@ export default function LeadershipSection({ onInquireAboutOrganization }) {
               Institutional Governance, Trade Diplomacy &amp; Philanthropy
             </h2>
             <p className="mt-4 text-base text-slate-300 leading-relaxed">
-              Beyond corporate boards, Anwar Hossain Rana serves in leadership and advisory capacities across national trade chambers, organic manufacturing associations, human rights organizations, and civic foundations.
+              Beyond corporate boards, Anwar Hossain Rana serves in leadership and advisory capacities across national trade chambers, organic manufacturing associations, film producer-distributor bodies, human rights organizations, and civic foundations.
             </p>
 
             {/* DaisyUI Card: Selected Organization 3D Showcase */}
@@ -54,6 +54,11 @@ export default function LeadershipSection({ onInquireAboutOrganization }) {
               <h3 className="relative mt-2.5 font-display text-xl sm:text-2xl font-semibold text-white">
                 {activeOrg.name}
               </h3>
+              {activeOrg.nativeName && (
+                <p className="relative mt-1 text-sm text-sky-200/90 font-medium">
+                  {activeOrg.nativeName}
+                </p>
+              )}
               <p className="relative mt-3 text-sm text-slate-300 leading-relaxed">
                 {activeOrg.focus}
               </p>
@@ -63,9 +68,9 @@ export default function LeadershipSection({ onInquireAboutOrganization }) {
                   onClick={() =>
                     onInquireAboutOrganization(activeOrg.name, activeOrg.rank)
                   }
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-sky-300 hover:text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-sky-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <span>Connect regarding {activeOrg.name}</span>
+                  <span>Connect regarding {activeOrg.acronym || activeOrg.name}</span>
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-7-7l7 7-7 7" />
                   </svg>

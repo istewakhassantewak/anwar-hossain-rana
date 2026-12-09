@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { CORPORATE_GROUPS } from '../data/portfolioData';
 
 const FILTER_OPTIONS = [
-  { id: 'all', label: 'All Holdings', count: 19 },
+  { id: 'all', label: 'All Holdings', count: 20 },
   { id: 'excellent', label: 'Excellent Group', count: 8 },
   { id: 'lake-valley', label: 'Lake Valley Group', count: 6 },
   { id: 'education-services', label: 'Education & Services', count: 5 },
+  { id: 'media', label: 'Media & Film', count: 1 },
 ];
 
 export default function CompaniesSection({ onSelectCompanyForInquiry }) {
@@ -37,7 +38,12 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
             !query ||
             company.name.toLowerCase().includes(query) ||
             company.sector.toLowerCase().includes(query) ||
-            company.groupName.toLowerCase().includes(query)
+            company.groupName.toLowerCase().includes(query) ||
+            company.details?.some(
+              (item) =>
+                item.label.toLowerCase().includes(query) ||
+                item.value.toLowerCase().includes(query)
+            )
         ),
       }))
       .filter((group) => group.companies.length > 0);
@@ -73,10 +79,10 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
               className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-white via-slate-100 to-sky-200 bg-clip-text text-transparent"
               style={{ textWrap: 'balance' }}
             >
-              Nineteen Enterprises Across Three Flagship Groups
+              Twenty Enterprises Across Four Portfolio Divisions
             </h2>
             <p className="mt-4 text-base text-slate-300 leading-relaxed">
-              From consumer goods, Unani pharmaceuticals, and e-commerce distribution to planned urban townships, eco-resorts, and international academies.
+              From consumer goods, Unani pharmaceuticals, and e-commerce distribution to planned urban townships, eco-resorts, international academies, and film production (EFLIX).
             </p>
           </div>
 
@@ -156,7 +162,7 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
           </div>
 
           <p className="text-xs font-medium text-slate-400 font-mono tabular-nums">
-            Showing {String(totalVisible).padStart(2, '0')} of 19 entities
+            Showing {String(totalVisible).padStart(2, '0')} of 20 entities
           </p>
         </div>
 
@@ -276,7 +282,7 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                   setActiveFilter('all');
                   setSearchQuery('');
                 }}
-                className="btn border-none px-4 py-2 text-sm font-semibold text-white btn-accent-3d rounded-md"
+                className="btn border-none px-4 py-2 text-sm font-semibold text-white btn-accent-3d rounded-md whitespace-nowrap shrink-0"
               >
                 Reset Filters
               </button>
@@ -351,11 +357,36 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                 </p>
               </div>
 
+              {selectedCompany.details && (
+                <div className="pt-4 border-t border-white/10">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Registered Particulars
+                  </h4>
+                  <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3 text-xs">
+                    {selectedCompany.details.map((item) => (
+                      <div
+                        key={item.label}
+                        className={item.fullWidth ? 'sm:col-span-2' : ''}
+                      >
+                        <dt className="text-slate-400">{item.label}</dt>
+                        <dd
+                          className={`mt-0.5 font-medium text-white leading-relaxed ${
+                            item.mono ? 'font-mono tabular-nums text-sky-300' : ''
+                          }`}
+                        >
+                          {item.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+
               <div className="modal-action mt-2 flex flex-wrap items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setSelectedCompany(null)}
-                  className="btn btn-outline btn-sm h-10 px-4 text-sm font-medium text-slate-300 hover:text-white border-white/20 rounded-md"
+                  className="btn btn-outline btn-sm h-10 px-4 text-sm font-medium text-slate-300 hover:text-white border-white/20 rounded-md whitespace-nowrap shrink-0"
                 >
                   Close
                 </button>
@@ -366,7 +397,7 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                     setSelectedCompany(null);
                     onSelectCompanyForInquiry(company);
                   }}
-                  className="btn border-none btn-sm h-10 px-5 text-sm font-semibold text-white btn-accent-3d rounded-md"
+                  className="btn border-none btn-sm h-10 px-5 text-sm font-semibold text-white btn-accent-3d rounded-md whitespace-nowrap shrink-0"
                 >
                   Inquire About Partnership
                 </button>
