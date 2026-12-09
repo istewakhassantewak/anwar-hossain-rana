@@ -3,14 +3,14 @@ import { EXECUTIVE_PROFILE } from '../data/portfolioData';
 
 const KPI_METRICS = [
   {
-    value: '04',
+    value: '05',
     label: 'Portfolio Divisions',
-    detail: 'Excellent · Lake Valley · Education · Media',
+    detail: 'Excellent · Lake Valley · Institutes · Media · Portals',
   },
   {
-    value: '22',
+    value: '24',
     label: 'Active Enterprises',
-    detail: 'FMCG · Unani · Real Estate · EFLIX · Schools',
+    detail: 'FMCG · Real Estate · EFLIX · News Portals · Schools',
   },
   {
     value: '11',
@@ -138,7 +138,7 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
                 {EXECUTIVE_PROFILE.bio}
               </p>
 
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-6 border-t border-white/10">
+              <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5 pt-6 border-t border-white/10">
                 <div>
                   <p className="text-xs font-semibold text-sky-400">
                     Excellent Group
@@ -157,7 +157,7 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-sky-400">
-                    Education &amp; Services
+                    Institutes
                   </p>
                   <p className="mt-1 text-sm font-semibold text-white">
                     Chairman &amp; Director
@@ -169,6 +169,14 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
                   </p>
                   <p className="mt-1 text-sm font-semibold text-white">
                     Producer-Distributors
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold text-sky-400">
+                    Online Portal
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-white">
+                    Editor &amp; Publisher
                   </p>
                 </div>
               </div>

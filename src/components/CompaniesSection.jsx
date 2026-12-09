@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { CORPORATE_GROUPS } from '../data/portfolioData';
 
 const FILTER_OPTIONS = [
-  { id: 'all', label: 'All Holdings', count: 22 },
+  { id: 'all', label: 'All Holdings', count: 24 },
   { id: 'excellent', label: 'Excellent Group', count: 8 },
   { id: 'lake-valley', label: 'Lake Valley Group', count: 8 },
-  { id: 'education-services', label: 'Education & Services', count: 5 },
+  { id: 'education-services', label: 'Institutes', count: 5 },
   { id: 'media', label: 'Media & Film', count: 1 },
+  { id: 'online-portal', label: 'Online Portal', count: 2 },
 ];
 
 export default function CompaniesSection({ onSelectCompanyForInquiry }) {
@@ -79,10 +80,10 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
               className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-white via-slate-100 to-sky-200 bg-clip-text text-transparent"
               style={{ textWrap: 'balance' }}
             >
-              Twenty-Two Enterprises Across Four Portfolio Divisions
+              Twenty-Four Enterprises Across Five Portfolio Divisions
             </h2>
             <p className="mt-4 text-base text-slate-300 leading-relaxed">
-              From consumer goods, Unani pharmaceuticals, and e-commerce distribution to planned urban townships, eco-resorts, international academies, and film production (EFLIX).
+              From consumer goods, Unani pharmaceuticals, and e-commerce distribution to planned urban townships, eco-resorts, international academies, film production (EFLIX), and online news portals.
             </p>
           </div>
 
@@ -162,7 +163,7 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
           </div>
 
           <p className="text-xs font-medium text-slate-400 font-mono tabular-nums">
-            Showing {String(totalVisible).padStart(2, '0')} of 22 entities
+            Showing {String(totalVisible).padStart(2, '0')} of 24 entities
           </p>
         </div>
 
@@ -232,7 +233,7 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                       <div className="w-full">
                         <div className="flex items-center justify-between gap-3">
                           <span className="font-mono tabular-nums text-xs font-semibold text-slate-400 group-hover:text-sky-300 transition-colors">
-                            {group.code}.{company.index}
+                            {company.index}
                           </span>
                           <svg
                             aria-hidden="true"
