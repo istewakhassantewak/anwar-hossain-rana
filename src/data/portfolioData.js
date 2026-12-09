@@ -134,9 +134,9 @@ export const CORPORATE_GROUPS = [
     code: '02',
     headquarters: 'Bashundhara R/A & Malibagh, Dhaka',
     website: 'https://lakevalleyflowercity.com',
-    sectorFocus: 'Real Estate · Urban Townships · Eco-Resorts · Construction',
+    sectorFocus: 'Real Estate · Urban Townships · Resorts & Hotels · Agro Industry · Construction',
     description:
-      'A premier land development, residential architecture, and resort hospitality conglomerate shaping planned townships, duplex communities, and commercial towers.',
+      'A premier land development, residential architecture, agro-industry, and resort hospitality conglomerate shaping planned townships, duplex communities, luxury hotels, and commercial towers.',
     companies: [
       {
         id: 'lv-1',
@@ -153,14 +153,14 @@ export const CORPORATE_GROUPS = [
       {
         id: 'lv-2',
         index: '02',
-        name: 'Lake Valley Duplex & Resort Ltd.',
+        name: 'Lake Valley Green Garden Resort',
         groupId: 'lake-valley',
         groupName: 'Lake Valley Group',
         role: 'Chairman & CEO',
-        sector: 'Luxury Residences & Hospitality',
+        sector: 'Eco-Resort & Leisure Hospitality',
         location: 'Bangladesh',
         summary:
-          'Architectural duplex living environments paired with private leisure and resort-grade residential amenities.',
+          'Nature-integrated green resort destination offering serene executive retreats, family recreation, and landscaped hospitality.',
       },
       {
         id: 'lv-3',
@@ -177,18 +177,42 @@ export const CORPORATE_GROUPS = [
       {
         id: 'lv-4',
         index: '04',
-        name: 'Lake Valley Agro Resorts',
+        name: 'Lake Valley Duplex & Resort Ltd.',
         groupId: 'lake-valley',
         groupName: 'Lake Valley Group',
         role: 'Chairman & CEO',
-        sector: 'Agro-Tourism & Eco Hospitality',
+        sector: 'Luxury Residences & Hospitality',
         location: 'Bangladesh',
         summary:
-          'Sustainable eco-resort retreats blending agricultural heritage with serene executive and family hospitality.',
+          'Architectural duplex living environments paired with private leisure and resort-grade residential amenities.',
       },
       {
         id: 'lv-5',
         index: '05',
+        name: 'Lake Valley Agro Industry LTD.',
+        groupId: 'lake-valley',
+        groupName: 'Lake Valley Group',
+        role: 'Chairman & CEO',
+        sector: 'Agro Processing & Industry',
+        location: 'Bangladesh',
+        summary:
+          'Modern agro-industrial enterprise focused on sustainable agricultural production, processing, and value-added distribution.',
+      },
+      {
+        id: 'lv-6',
+        index: '06',
+        name: 'Lake Valley Royal Garden Hotel',
+        groupId: 'lake-valley',
+        groupName: 'Lake Valley Group',
+        role: 'Chairman & CEO',
+        sector: 'Luxury Hotel & Hospitality',
+        location: 'Bangladesh',
+        summary:
+          'Full-service upscale hotel delivering refined accommodations, executive dining, and signature event hospitality.',
+      },
+      {
+        id: 'lv-7',
+        index: '07',
         name: 'UBL Builders Ltd.',
         groupId: 'lake-valley',
         groupName: 'Lake Valley Group',
@@ -199,8 +223,8 @@ export const CORPORATE_GROUPS = [
           'Structural engineering and construction arm executing residential, commercial, and infrastructure developments.',
       },
       {
-        id: 'lv-6',
-        index: '06',
+        id: 'lv-8',
+        index: '08',
         name: 'Swapneshiri Home & Developer Ltd.',
         groupId: 'lake-valley',
         groupName: 'Lake Valley Group',

@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { CORPORATE_GROUPS } from '../data/portfolioData';
 
 const FILTER_OPTIONS = [
-  { id: 'all', label: 'All Holdings', count: 20 },
+  { id: 'all', label: 'All Holdings', count: 22 },
   { id: 'excellent', label: 'Excellent Group', count: 8 },
-  { id: 'lake-valley', label: 'Lake Valley Group', count: 6 },
+  { id: 'lake-valley', label: 'Lake Valley Group', count: 8 },
   { id: 'education-services', label: 'Education & Services', count: 5 },
   { id: 'media', label: 'Media & Film', count: 1 },
 ];
@@ -79,7 +79,7 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
               className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-white via-slate-100 to-sky-200 bg-clip-text text-transparent"
               style={{ textWrap: 'balance' }}
             >
-              Twenty Enterprises Across Four Portfolio Divisions
+              Twenty-Two Enterprises Across Four Portfolio Divisions
             </h2>
             <p className="mt-4 text-base text-slate-300 leading-relaxed">
               From consumer goods, Unani pharmaceuticals, and e-commerce distribution to planned urban townships, eco-resorts, international academies, and film production (EFLIX).
@@ -162,7 +162,7 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
           </div>
 
           <p className="text-xs font-medium text-slate-400 font-mono tabular-nums">
-            Showing {String(totalVisible).padStart(2, '0')} of 20 entities
+            Showing {String(totalVisible).padStart(2, '0')} of 22 entities
           </p>
         </div>
 

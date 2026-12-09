@@ -8,7 +8,7 @@ const KPI_METRICS = [
     detail: 'Excellent · Lake Valley · Education · Media',
   },
   {
-    value: '20',
+    value: '22',
     label: 'Active Enterprises',
     detail: 'FMCG · Unani · Real Estate · EFLIX · Schools',
   },
