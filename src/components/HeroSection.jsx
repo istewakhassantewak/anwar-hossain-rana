@@ -10,11 +10,11 @@ const KPI_METRICS = [
     detail: 'Consumer Goods, Real Estate, Schools, Film & News',
   },
   {
-    target: 24,
+    target: 32,
     padTwo: true,
     suffix: '',
     label: 'Total Companies',
-    detail: 'Food, Health, Housing, Schools, EFLIX & News Portals',
+    detail: 'Food, Health, Housing, Schools, EFLIX & Online News',
   },
   {
     target: 11,
@@ -161,7 +161,7 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
         {/* Executive Facebook Presence Strip */}
         <div className="mb-10 pb-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs font-medium tracking-wider text-slate-400 uppercase">
-            {EXECUTIVE_PROFILE.country} <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span> Blood Group: <span className="font-mono tabular-nums text-sky-300">{EXECUTIVE_PROFILE.bloodGroup}</span> <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span> Executive Dossier
+            {EXECUTIVE_PROFILE.country} <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span> Blood Group: <span className="font-mono tabular-nums text-sky-300">{EXECUTIVE_PROFILE.bloodGroup}</span> <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span> Official Profile
           </p>
 
           <a
@@ -187,7 +187,7 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
           <div className="lg:col-span-7 flex flex-col justify-between py-2">
             <div>
               <p className="text-xs sm:text-sm font-semibold tracking-wider text-sky-400 uppercase">
-                Conglomerate Chairman <span aria-hidden="true" className="mx-1.5 text-slate-500">·</span> Managing Director &amp; CEO
+                Chairman <span aria-hidden="true" className="mx-1.5 text-slate-500">·</span> Managing Director &amp; CEO
               </p>
 
               <h1
@@ -233,7 +233,7 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-sky-400">
-                    Institutes
+                    Educational Institutes
                   </p>
                   <p className="mt-1 text-sm font-semibold text-white">
                     Chairman &amp; Director
@@ -249,7 +249,7 @@ export default function HeroSection({ onExploreCompanies, onDirectContact }) {
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-sky-400">
-                    Online Portal
+                    Online News
                   </p>
                   <p className="mt-1 text-sm font-semibold text-white">
                     Editor &amp; Publisher

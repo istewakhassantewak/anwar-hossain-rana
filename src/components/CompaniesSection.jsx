@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { CORPORATE_GROUPS } from '../data/portfolioData';
 
 const FILTER_OPTIONS = [
-  { id: 'all', label: 'All Holdings', count: 24 },
-  { id: 'excellent', label: 'Excellent Group', count: 8 },
-  { id: 'lake-valley', label: 'Lake Valley Group', count: 8 },
-  { id: 'education-services', label: 'Institutes', count: 5 },
-  { id: 'media', label: 'Media & Film', count: 1 },
-  { id: 'online-portal', label: 'Online Portal', count: 2 },
+  { id: 'all', label: 'All Holdings', count: 32 },
+  { id: 'excellent', label: 'Excellent Group', count: 9 },
+  { id: 'lake-valley', label: 'Lake Valley Group', count: 14 },
+  { id: 'education-services', label: 'Educational Institutes', count: 5 },
+  { id: 'media', label: 'Media & Film', count: 2 },
+  { id: 'online-portal', label: 'Online News', count: 2 },
 ];
 
 export default function CompaniesSection({ onSelectCompanyForInquiry }) {
@@ -80,7 +80,7 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
               className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-white via-slate-100 to-sky-200 bg-clip-text text-transparent"
               style={{ textWrap: 'balance' }}
             >
-              Twenty-Four Enterprises Across Five Portfolio Divisions
+              Thirty-Two Enterprises Across Five Portfolio Divisions
             </h2>
             <p className="mt-4 text-base text-slate-300 leading-relaxed">
               From consumer goods, Unani pharmaceuticals, and e-commerce distribution to planned urban townships, eco-resorts, international academies, film production (EFLIX), and online news portals.
@@ -163,7 +163,7 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
           </div>
 
           <p className="text-xs font-medium text-slate-400 font-mono tabular-nums">
-            Showing {String(totalVisible).padStart(2, '0')} of 24 entities
+            Showing {String(totalVisible).padStart(2, '0')} of 32 entities
           </p>
         </div>
 
