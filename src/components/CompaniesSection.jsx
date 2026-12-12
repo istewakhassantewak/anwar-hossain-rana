@@ -10,6 +10,26 @@ const FILTER_OPTIONS = [
   { id: 'online-portal', label: 'Online News', count: 2 },
 ];
 
+function LogoFrame({ src, alt, className = '', imgClassName = '' }) {
+  const [hasError, setHasError] = useState(false);
+
+  if (!src || hasError) return null;
+
+  return (
+    <div
+      className={`bg-white/95 rounded-full aspect-square flex items-center justify-center ring-1 ring-white/30 shadow-md overflow-hidden ${className}`}
+    >
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onError={() => setHasError(true)}
+        className={`object-contain select-none ${imgClassName}`}
+      />
+    </div>
+  );
+}
+
 export default function CompaniesSection({ onSelectCompanyForInquiry }) {
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -174,13 +194,24 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
               <div key={group.id}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-white/15">
                   <div>
-                    <div className="flex items-baseline gap-3">
-                      <span className="font-mono tabular-nums text-sm font-semibold text-sky-400">
-                        {group.code}.
-                      </span>
-                      <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
-                        {group.title}
-                      </h3>
+                    <div className="flex flex-wrap items-center gap-4">
+                      {group.logo && (
+                        <LogoFrame
+                          key={group.logo}
+                          src={group.logo}
+                          alt={`${group.title} logo`}
+                          className="w-14 h-14 sm:w-16 sm:h-16 p-2 shrink-0"
+                          imgClassName="w-full h-full"
+                        />
+                      )}
+                      <div className="flex items-baseline gap-3">
+                        <span className="font-mono tabular-nums text-sm font-semibold text-sky-400">
+                          {group.code}.
+                        </span>
+                        <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+                          {group.title}
+                        </h3>
+                      </div>
                     </div>
                     <p className="mt-1.5 text-sm font-medium text-slate-200">
                       {group.role}{' '}
@@ -242,25 +273,36 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                       />
 
                       <div className="w-full">
-                        <div className="flex items-center justify-between gap-3">
-                          <span className="font-mono tabular-nums text-xs font-semibold text-slate-400 group-hover:text-sky-300 transition-colors">
-                            {company.index}
-                          </span>
-                          <svg
-                            aria-hidden="true"
-                            className="w-4 h-4 text-slate-500 group-hover:text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                          >
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
-                          </svg>
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <span className="font-mono tabular-nums text-xs font-semibold text-slate-400 group-hover:text-sky-300 transition-colors">
+                              {company.index}
+                            </span>
+                            <h4 className="mt-2.5 text-base font-semibold text-white leading-snug">
+                              {company.name}
+                            </h4>
+                          </div>
+                          {company.logo ? (
+                            <LogoFrame
+                              key={company.logo}
+                              src={company.logo}
+                              alt={`${company.name} logo`}
+                              className="w-14 h-14 sm:w-16 sm:h-16 p-2 shrink-0"
+                              imgClassName="w-full h-full"
+                            />
+                          ) : (
+                            <svg
+                              aria-hidden="true"
+                              className="w-4 h-4 text-slate-500 group-hover:text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150 shrink-0 mt-0.5"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                              strokeWidth={2}
+                            >
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
+                            </svg>
+                          )}
                         </div>
-
-                        <h4 className="mt-3 text-base font-semibold text-white leading-snug">
-                          {company.name}
-                        </h4>
 
                         <p className="mt-2 text-xs text-slate-400">
                           {company.sector}
@@ -322,20 +364,31 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-gradient-to-r from-[#050811] via-[#0F1F44] to-[#1D3B7A] px-6 py-5 flex items-start justify-between gap-4 border-b border-sky-400/30">
-              <div>
-                <p className="text-xs font-medium text-sky-300">
-                  {selectedCompany.groupName}{' '}
-                  <span aria-hidden="true" className="mx-1 text-slate-400">
-                    ·
-                  </span>{' '}
-                  {selectedCompany.sector}
-                </p>
-                <h3
-                  id="company-modal-title"
-                  className="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-white leading-snug"
-                >
-                  {selectedCompany.name}
-                </h3>
+              <div className="flex items-center gap-4">
+                {selectedCompany.logo && (
+                  <LogoFrame
+                    key={selectedCompany.logo}
+                    src={selectedCompany.logo}
+                    alt={`${selectedCompany.name} logo`}
+                    className="w-16 h-16 sm:w-20 sm:h-20 p-2.5 shrink-0"
+                    imgClassName="w-full h-full"
+                  />
+                )}
+                <div>
+                  <p className="text-xs font-medium text-sky-300">
+                    {selectedCompany.groupName}{' '}
+                    <span aria-hidden="true" className="mx-1 text-slate-400">
+                      ·
+                    </span>{' '}
+                    {selectedCompany.sector}
+                  </p>
+                  <h3
+                    id="company-modal-title"
+                    className="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-white leading-snug"
+                  >
+                    {selectedCompany.name}
+                  </h3>
+                </div>
               </div>
               <button
                 type="button"
