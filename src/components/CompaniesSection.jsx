@@ -10,14 +10,16 @@ const FILTER_OPTIONS = [
   { id: 'online-portal', label: 'Online News', count: 2 },
 ];
 
-function LogoFrame({ src, alt, className = '', imgClassName = '' }) {
+function LogoFrame({ src, alt, darkBg = false, className = '', imgClassName = '' }) {
   const [hasError, setHasError] = useState(false);
 
   if (!src || hasError) return null;
 
   return (
     <div
-      className={`bg-white/95 rounded-full aspect-square flex items-center justify-center ring-1 ring-white/30 shadow-md overflow-hidden ${className}`}
+      className={`${
+        darkBg ? 'bg-[#091224] ring-sky-400/35' : 'bg-white/95 ring-white/30'
+      } rounded-full aspect-square flex items-center justify-center ring-1 shadow-md overflow-hidden ${className}`}
     >
       <img
         src={src}
@@ -261,10 +263,17 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                 {/* DaisyUI Cards Grid */}
                 <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   {group.companies.map((company) => (
-                    <button
+                    <div
                       key={company.id}
-                      type="button"
+                      role="button"
+                      tabIndex={0}
                       onClick={() => setSelectedCompany(company)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setSelectedCompany(company);
+                        }
+                      }}
                       className="card group relative overflow-hidden text-left p-6 bg-gradient-to-br from-[#121F3E] via-[#0D162C] to-[#080E1D] border border-white/10 hover:border-sky-400/70 rounded-xl card-3d-surface flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
                     >
                       <span
@@ -287,8 +296,17 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                               key={company.logo}
                               src={company.logo}
                               alt={`${company.name} logo`}
-                              className="w-14 h-14 sm:w-16 sm:h-16 p-2 shrink-0"
-                              imgClassName="w-full h-full"
+                              darkBg={Boolean(company.logoDarkBg)}
+                              className={`w-14 h-14 sm:w-16 sm:h-16 ${
+                                company.logoFlush
+                                  ? 'p-0'
+                                  : company.logoZoom
+                                    ? 'p-0.5'
+                                    : 'p-2'
+                              } shrink-0`}
+                              imgClassName={`w-full h-full ${
+                                company.logoZoom ? 'scale-125' : ''
+                              }`}
                             />
                           ) : (
                             <svg
@@ -312,6 +330,42 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                             Office: {company.office}
                           </p>
                         )}
+                        {(company.website || company.facebookUrl) && (
+                          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                            {company.website && (
+                              <a
+                                href={company.website}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-flex items-center gap-1 text-xs font-medium text-sky-300 hover:text-sky-200 hover:underline"
+                              >
+                                <span>
+                                  {company.website
+                                    .replace(/^https?:\/\/(www\.)?/, '')
+                                    .replace(/\/$/, '')}
+                                </span>
+                                <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                                  <path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                                </svg>
+                              </a>
+                            )}
+                            {company.facebookUrl && (
+                              <a
+                                href={company.facebookUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-flex items-center gap-1 text-xs font-medium text-sky-300 hover:text-sky-200 hover:underline"
+                              >
+                                <svg className="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                  <path d="M22 12.07C22 6.5 17.52 2 12 2S2 6.5 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z" />
+                                </svg>
+                                <span>Facebook Page</span>
+                              </a>
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       <div className="w-full mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
@@ -320,7 +374,7 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                           View brief
                         </span>
                       </div>
-                    </button>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -370,8 +424,17 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                     key={selectedCompany.logo}
                     src={selectedCompany.logo}
                     alt={`${selectedCompany.name} logo`}
-                    className="w-16 h-16 sm:w-20 sm:h-20 p-2.5 shrink-0"
-                    imgClassName="w-full h-full"
+                    darkBg={Boolean(selectedCompany.logoDarkBg)}
+                    className={`w-16 h-16 sm:w-20 sm:h-20 ${
+                      selectedCompany.logoFlush
+                        ? 'p-0'
+                        : selectedCompany.logoZoom
+                          ? 'p-0.5'
+                          : 'p-2.5'
+                    } shrink-0`}
+                    imgClassName={`w-full h-full ${
+                      selectedCompany.logoZoom ? 'scale-125' : ''
+                    }`}
                   />
                 )}
                 <div>
@@ -455,6 +518,32 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
               )}
 
               <div className="modal-action mt-2 flex flex-wrap items-center justify-end gap-3">
+                {selectedCompany.website && (
+                  <a
+                    href={selectedCompany.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline btn-sm h-10 px-4 text-sm font-medium text-sky-300 hover:text-white border-sky-400/40 hover:border-sky-400 hover:bg-sky-500/15 rounded-md whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
+                  >
+                    <span>Visit Website</span>
+                    <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                    </svg>
+                  </a>
+                )}
+                {selectedCompany.facebookUrl && (
+                  <a
+                    href={selectedCompany.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline btn-sm h-10 px-4 text-sm font-medium text-sky-300 hover:text-white border-sky-400/40 hover:border-sky-400 hover:bg-sky-500/15 rounded-md whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
+                  >
+                    <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M22 12.07C22 6.5 17.52 2 12 2S2 6.5 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.5-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z" />
+                    </svg>
+                    <span>Facebook Page</span>
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={() => setSelectedCompany(null)}
