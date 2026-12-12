@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { CORPORATE_GROUPS } from '../data/portfolioData';
 
 const FILTER_OPTIONS = [
-  { id: 'all', label: 'All Holdings', count: 32 },
-  { id: 'excellent', label: 'Excellent Group', count: 9 },
+  { id: 'all', label: 'All Holdings', count: 33 },
+  { id: 'excellent', label: 'Excellent Group', count: 10 },
   { id: 'lake-valley', label: 'Lake Valley Group', count: 14 },
   { id: 'education-services', label: 'Educational Institutes', count: 5 },
   { id: 'media', label: 'Media & Film', count: 2 },
@@ -80,7 +80,7 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
               className="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-white via-slate-100 to-sky-200 bg-clip-text text-transparent"
               style={{ textWrap: 'balance' }}
             >
-              Thirty-Two Enterprises Across Five Portfolio Divisions
+              Thirty-Three Enterprises Across Five Portfolio Divisions
             </h2>
             <p className="mt-4 text-base text-slate-300 leading-relaxed">
               From consumer goods, Unani pharmaceuticals, and e-commerce distribution to planned urban townships, eco-resorts, international academies, film production (EFLIX), and online news portals.
@@ -163,7 +163,7 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
           </div>
 
           <p className="text-xs font-medium text-slate-400 font-mono tabular-nums">
-            Showing {String(totalVisible).padStart(2, '0')} of 32 entities
+            Showing {String(totalVisible).padStart(2, '0')} of 33 entities
           </p>
         </div>
 
@@ -191,23 +191,34 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                         {group.sectorFocus}
                       </span>
                     </p>
-                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
-                      <span>Head Office: {group.headquarters}</span>
-                      {group.website && (
-                        <>
-                          <span aria-hidden="true" className="text-slate-600">·</span>
-                          <a
-                            href={group.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-medium text-sky-300 hover:underline"
-                          >
-                            <span>{group.website.replace('https://', '')}</span>
-                            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
-                            </svg>
-                          </a>
-                        </>
+                    <div className="mt-2.5 space-y-1 text-xs text-slate-400">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span>
+                          <span className="text-slate-300 font-medium">Head Office:</span>{' '}
+                          {group.headquarters}
+                        </span>
+                        {group.website && (
+                          <>
+                            <span aria-hidden="true" className="text-slate-600">·</span>
+                            <a
+                              href={group.website}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-medium text-sky-300 hover:underline"
+                            >
+                              <span>{group.website.replace('https://', '')}</span>
+                              <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                              </svg>
+                            </a>
+                          </>
+                        )}
+                      </div>
+                      {group.corporateOffice && (
+                        <p>
+                          <span className="text-slate-300 font-medium">Corporate Office:</span>{' '}
+                          {group.corporateOffice}
+                        </p>
                       )}
                     </div>
                   </div>
@@ -254,6 +265,11 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                         <p className="mt-2 text-xs text-slate-400">
                           {company.sector}
                         </p>
+                        {company.office && (
+                          <p className="mt-1.5 text-xs text-slate-300">
+                            Office: {company.office}
+                          </p>
+                        )}
                       </div>
 
                       <div className="w-full mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
@@ -342,9 +358,11 @@ export default function CompaniesSection({ onSelectCompanyForInquiry }) {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-slate-400">Jurisdiction</dt>
+                  <dt className="text-xs text-slate-400">
+                    {selectedCompany.office ? 'Office' : 'Jurisdiction'}
+                  </dt>
                   <dd className="mt-1 font-semibold text-white">
-                    {selectedCompany.location}
+                    {selectedCompany.office || selectedCompany.location}
                   </dd>
                 </div>
               </dl>

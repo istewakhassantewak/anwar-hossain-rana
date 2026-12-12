@@ -10,7 +10,7 @@ const KPI_METRICS = [
     detail: 'Consumer Goods, Real Estate, Schools, Film & News',
   },
   {
-    target: 32,
+    target: 33,
     padTwo: true,
     suffix: '',
     label: 'Total Companies',

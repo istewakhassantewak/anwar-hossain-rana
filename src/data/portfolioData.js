@@ -137,6 +137,19 @@ export const CORPORATE_GROUPS = [
         summary:
           'Full-service culinary destination and executive convention venue hosting corporate summits, banquets, and civic gatherings.',
       },
+      {
+        id: 'eg-10',
+        index: '10',
+        name: 'Kathgolapi Tours and Travels',
+        groupId: 'excellent',
+        groupName: 'Excellent Group',
+        role: 'Chairman',
+        sector: 'Tours, Travels & Tourism Services',
+        location: 'JCX Business Tower (5th Floor), Block-I, Bashundhara R/A, Dhaka-1229',
+        office: 'JCX Business Tower (5th Floor), Block-I, Bashundhara R/A, Dhaka-1229',
+        summary:
+          'Travel management, curated domestic and international tour packages, air ticketing, and corporate travel services.',
+      },
     ],
   },
   {
@@ -144,7 +157,9 @@ export const CORPORATE_GROUPS = [
     title: 'Lake Valley Group',
     role: 'Chairman & CEO',
     code: '02',
-    headquarters: 'Bashundhara R/A & Malibagh, Dhaka',
+    headquarters: 'JCX Business Tower (5th Floor), Block-I, Bashundhara R/A, Dhaka-1229',
+    corporateOffice:
+      '3/2 Outer Circular Road, Proshanti Heights Building (Lift 2-4), Malibagh, Dhaka-1217',
     website: 'https://lakevalleyflowercity.com',
     sectorFocus: 'Real Estate · Urban Townships · Resorts & Hotels · Agro · Healthcare & Education Cities',
     description:
@@ -397,7 +412,7 @@ export const CORPORATE_GROUPS = [
     title: 'Media & Film Production',
     role: 'Associate Member · Producer-Distributors',
     code: '04',
-    headquarters: '175 Skylark Point (7th Floor), Bijoynagar, Dhaka-1000',
+    headquarters: 'Mughda Bishwa Road, Dhaka',
     sectorFocus: 'Motion Picture Production · Distribution · Film Association',
     description:
       'Accredited film production and distribution initiative represented through EFLIX under the Bangladesh Film Producers Distributors Association.',
