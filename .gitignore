@@ -1,8 +1,12 @@
 node_modules/
 build/
 dist/
+dist-ssr/
+.vite/
+.vercel/
 coverage/
 .DS_Store
 *.log
+*.local
 .env*
 !.env.example
